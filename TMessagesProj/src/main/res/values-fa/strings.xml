@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">نسخهٔ %1$s • %2$s</string>
     <string name="NewVersionDownload">دانلود</string>
     <string name="NewVersionChannel">به‌روزرسانی‌های برنامه</string>
+    <string name="ReportBug">گزارش اشکال</string>
+    <string name="CrashReportTitle">برنامه دفعهٔ قبل از کار افتاد</string>
+    <string name="CrashReportText">می‌توانید آن را در GitHub گزارش دهید. گزارش شامل نسخهٔ برنامه، مدل گوشی، نسخهٔ اندروید و محل خطا در کد است، اما هیچ گفتگو یا دادهٔ حسابی ندارد. پیش از انتشار آن را می‌بینید و گزارش عمومی خواهد بود.</string>
+    <string name="CrashReportButton">گزارش</string>
 </resources>

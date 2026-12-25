@@ -307,6 +307,7 @@ public class ApplicationLoader extends Application {
 
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
+        BugReporter.install();
 
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d(helloWorld);

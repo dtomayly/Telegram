@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">גרסה %1$s • %2$s</string>
     <string name="NewVersionDownload">הורדה</string>
     <string name="NewVersionChannel">עדכוני אפליקציה</string>
+    <string name="ReportBug">דיווח על באג</string>
+    <string name="CrashReportTitle">האפליקציה קרסה בפעם הקודמת</string>
+    <string name="CrashReportText">אפשר לדווח על כך ב-GitHub. הדיווח כולל את גרסת האפליקציה, דגם הטלפון, גרסת Android ומיקום התקלה בקוד, ללא צ\'אטים או נתוני חשבון. הדיווח יוצג לך לפני הפרסום, והוא יהיה ציבורי.</string>
+    <string name="CrashReportButton">דיווח</string>
 </resources>

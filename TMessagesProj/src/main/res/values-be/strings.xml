@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Версія %1$s • %2$s</string>
     <string name="NewVersionDownload">Спампаваць</string>
     <string name="NewVersionChannel">Абнаўленні праграмы</string>
+    <string name="ReportBug">Паведаміць пра памылку</string>
+    <string name="CrashReportTitle">Мінулы раз праграма аварыйна закрылася</string>
+    <string name="CrashReportText">Пра гэта можна паведаміць на GitHub. У справаздачы будуць версія праграмы, мадэль тэлефона, версія Android і месца збою ў кодзе, але не будзе чатаў і даных уліковага запісу. Вы ўбачыце яе перад публікацыяй, і яна будзе агульнадаступнай.</string>
+    <string name="CrashReportButton">Паведаміць</string>
 </resources>

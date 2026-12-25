@@ -14,6 +14,10 @@
     <string name="NewVersionInfo">Versión %1$s • %2$s</string>
     <string name="NewVersionDownload">Descargar</string>
     <string name="NewVersionChannel">Actualizaciones de la app</string>
+    <string name="ReportBug">Informar de un error</string>
+    <string name="CrashReportTitle">La app se cerró por un error la última vez</string>
+    <string name="CrashReportText">Puedes informar en GitHub. El informe incluye la versión de la app, el modelo del teléfono, la versión de Android y dónde falló el código, pero no chats ni datos de la cuenta. Lo verás antes de publicarlo y será público.</string>
+    <string name="CrashReportButton">Informar</string>
     <string name="LanguageName">Español</string>
     <string name="English">Inglés</string>
     <string name="LanguageNameInEnglish">Spanish</string>

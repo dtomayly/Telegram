@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Phiên bản %1$s • %2$s</string>
     <string name="NewVersionDownload">Tải xuống</string>
     <string name="NewVersionChannel">Cập nhật ứng dụng</string>
+    <string name="ReportBug">Báo lỗi</string>
+    <string name="CrashReportTitle">Ứng dụng đã gặp sự cố ở lần trước</string>
+    <string name="CrashReportText">Bạn có thể báo lỗi trên GitHub. Báo cáo gồm phiên bản ứng dụng, mẫu điện thoại, phiên bản Android và vị trí lỗi trong mã, không có cuộc trò chuyện hay dữ liệu tài khoản. Bạn sẽ thấy nội dung trước khi đăng và báo cáo sẽ công khai.</string>
+    <string name="CrashReportButton">Báo cáo</string>
 </resources>

@@ -14,6 +14,10 @@
     <string name="NewVersionInfo">Versie %1$s • %2$s</string>
     <string name="NewVersionDownload">Downloaden</string>
     <string name="NewVersionChannel">App-updates</string>
+    <string name="ReportBug">Bug melden</string>
+    <string name="CrashReportTitle">De app is de vorige keer gecrasht</string>
+    <string name="CrashReportText">Je kunt dit melden op GitHub. De melding bevat de app-versie, het telefoonmodel, de Android-versie en waar de code misging, maar geen chats of accountgegevens. Je ziet de melding voordat je die plaatst, en die is openbaar.</string>
+    <string name="CrashReportButton">Melden</string>
     <string name="LanguageName">Nederlands</string>
     <string name="English">Engels</string>
     <string name="LanguageNameInEnglish">Dutch</string>

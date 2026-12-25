@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Verzió: %1$s • %2$s</string>
     <string name="NewVersionDownload">Letöltés</string>
     <string name="NewVersionChannel">Alkalmazásfrissítések</string>
+    <string name="ReportBug">Hiba jelentése</string>
+    <string name="CrashReportTitle">Az alkalmazás legutóbb összeomlott</string>
+    <string name="CrashReportText">Jelentheted a GitHubon. A jelentés tartalmazza az alkalmazás verzióját, a telefon típusát, az Android verzióját és a hiba helyét a kódban, de csevegéseket és fiókadatokat nem. Közzététel előtt láthatod, és nyilvános lesz.</string>
+    <string name="CrashReportButton">Jelentés</string>
 </resources>

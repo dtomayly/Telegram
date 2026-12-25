@@ -14,6 +14,10 @@
     <string name="NewVersionInfo">버전 %1$s • %2$s</string>
     <string name="NewVersionDownload">다운로드</string>
     <string name="NewVersionChannel">앱 업데이트</string>
+    <string name="ReportBug">버그 신고</string>
+    <string name="CrashReportTitle">지난번에 앱이 비정상 종료되었습니다</string>
+    <string name="CrashReportText">GitHub에 신고할 수 있습니다. 신고에는 앱 버전, 휴대전화 모델, Android 버전, 오류가 난 코드 위치만 포함되며 대화나 계정 정보는 포함되지 않습니다. 게시하기 전에 내용을 볼 수 있으며, 게시하면 공개됩니다.</string>
+    <string name="CrashReportButton">신고</string>
     <string name="LanguageName">한국어</string>
     <string name="English">영어</string>
     <string name="LanguageNameInEnglish">한국어</string>

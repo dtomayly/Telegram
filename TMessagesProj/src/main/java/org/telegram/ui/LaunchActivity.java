@@ -108,6 +108,7 @@ import org.telegram.messenger.BetaUpdate;
 import org.telegram.messenger.BirthdayController;
 import org.telegram.messenger.BotGuardHelper;
 import org.telegram.messenger.BotWebViewVibrationEffect;
+import org.telegram.messenger.BugReporter;
 import org.telegram.messenger.BuildConfig;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.ChannelBoostsController;
@@ -1524,6 +1525,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 }
             }
             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.passcodeDismissed, view);
+            offerCrashReport();
             try {
                 NotificationsController.getInstance(UserConfig.selectedAccount).showNotifications();
             } catch (Exception e) {
@@ -7230,6 +7232,23 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
     }
 
+    /** After a crash, once: a report about it. Waits for the passcode. */
+    private void offerCrashReport() {
+        if (SharedConfig.isWaitingForPasscodeEnter || isFinishing() || !BugReporter.hasCrash()) {
+            return;
+        }
+        final BugReporter.Crash crash = BugReporter.takeCrash();
+        if (crash == null) {
+            return;
+        }
+        new AlertDialog.Builder(this)
+            .setTitle(LocaleController.getString(R.string.CrashReportTitle))
+            .setMessage(LocaleController.getString(R.string.CrashReportText))
+            .setPositiveButton(LocaleController.getString(R.string.CrashReportButton), (dialog, which) -> BugReporter.report(this, crash))
+            .setNegativeButton(LocaleController.getString(R.string.Dismiss), null)
+            .show();
+    }
+
     View feedbackView;
 
     @Override
@@ -7299,6 +7318,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
         checkAppUpdate(false, null);
         AppUpdateChecker.check();
+        offerCrashReport();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             ApplicationLoader.canDrawOverlays = Settings.canDrawOverlays(this);

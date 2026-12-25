@@ -14,6 +14,10 @@
     <string name="NewVersionInfo">Versione %1$s • %2$s</string>
     <string name="NewVersionDownload">Scarica</string>
     <string name="NewVersionChannel">Aggiornamenti dell\'app</string>
+    <string name="ReportBug">Segnala un bug</string>
+    <string name="CrashReportTitle">L\'app si è bloccata l\'ultima volta</string>
+    <string name="CrashReportText">Puoi segnalarlo su GitHub. La segnalazione contiene la versione dell\'app, il modello del telefono, la versione di Android e il punto del codice in errore, ma nessuna chat o dato dell\'account. La vedrai prima di pubblicarla e sarà pubblica.</string>
+    <string name="CrashReportButton">Segnala</string>
     <string name="LanguageName">Italiano</string>
     <string name="English">Inglese</string>
     <string name="LanguageNameInEnglish">Italian</string>

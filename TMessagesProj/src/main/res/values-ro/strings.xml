@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Versiunea %1$s • %2$s</string>
     <string name="NewVersionDownload">Descarcă</string>
     <string name="NewVersionChannel">Actualizări ale aplicației</string>
+    <string name="ReportBug">Raportează o eroare</string>
+    <string name="CrashReportTitle">Aplicația s-a închis neașteptat data trecută</string>
+    <string name="CrashReportText">Poți raporta pe GitHub. Raportul conține versiunea aplicației, modelul telefonului, versiunea Android și locul erorii din cod, dar nicio conversație sau date ale contului. Îl vei vedea înainte de publicare și va fi public.</string>
+    <string name="CrashReportButton">Raportează</string>
 </resources>

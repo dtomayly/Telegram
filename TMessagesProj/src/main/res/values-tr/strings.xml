@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Sürüm %1$s • %2$s</string>
     <string name="NewVersionDownload">İndir</string>
     <string name="NewVersionChannel">Uygulama güncellemeleri</string>
+    <string name="ReportBug">Hata Bildir</string>
+    <string name="CrashReportTitle">Uygulama son kullanımda çöktü</string>
+    <string name="CrashReportText">Bunu GitHub\'da bildirebilirsiniz. Bildirimde uygulama sürümü, telefon modeli, Android sürümü ve hatanın koddaki yeri bulunur; sohbetler veya hesap verileri bulunmaz. Yayımlamadan önce görürsünüz ve herkese açık olur.</string>
+    <string name="CrashReportButton">Bildir</string>
 </resources>

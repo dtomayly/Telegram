@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Верзија %1$s • %2$s</string>
     <string name="NewVersionDownload">Преузми</string>
     <string name="NewVersionChannel">Ажурирања апликације</string>
+    <string name="ReportBug">Пријави грешку</string>
+    <string name="CrashReportTitle">Апликација се прошли пут срушила</string>
+    <string name="CrashReportText">Можете то пријавити на GitHub-у. Пријава садржи верзију апликације, модел телефона, верзију Android-а и место грешке у коду, али не и ћаскања ни податке налога. Видећете је пре објаве и биће јавна.</string>
+    <string name="CrashReportButton">Пријави</string>
 </resources>

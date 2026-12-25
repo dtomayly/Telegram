@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Versió %1$s • %2$s</string>
     <string name="NewVersionDownload">Baixa</string>
     <string name="NewVersionChannel">Actualitzacions de l\'aplicació</string>
+    <string name="ReportBug">Informa d\'un error</string>
+    <string name="CrashReportTitle">L\'aplicació es va tancar per un error l\'última vegada</string>
+    <string name="CrashReportText">Pots informar-ne a GitHub. L\'informe inclou la versió de l\'aplicació, el model del telèfon, la versió d\'Android i on ha fallat el codi, però cap xat ni dada del compte. El veuràs abans de publicar-lo i serà públic.</string>
+    <string name="CrashReportButton">Informa</string>
 </resources>

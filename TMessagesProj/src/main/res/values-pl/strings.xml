@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Wersja %1$s • %2$s</string>
     <string name="NewVersionDownload">Pobierz</string>
     <string name="NewVersionChannel">Aktualizacje aplikacji</string>
+    <string name="ReportBug">Zgłoś błąd</string>
+    <string name="CrashReportTitle">Aplikacja ostatnio uległa awarii</string>
+    <string name="CrashReportText">Możesz to zgłosić na GitHubie. Zgłoszenie zawiera wersję aplikacji, model telefonu, wersję Androida i miejsce błędu w kodzie, ale żadnych czatów ani danych konta. Zobaczysz je przed opublikowaniem i będzie ono publiczne.</string>
+    <string name="CrashReportButton">Zgłoś</string>
 </resources>

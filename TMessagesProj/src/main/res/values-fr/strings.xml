@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Version %1$s • %2$s</string>
     <string name="NewVersionDownload">Télécharger</string>
     <string name="NewVersionChannel">Mises à jour de l\'application</string>
+    <string name="ReportBug">Signaler un bug</string>
+    <string name="CrashReportTitle">L\'application a planté la dernière fois</string>
+    <string name="CrashReportText">Vous pouvez le signaler sur GitHub. Le rapport contient la version de l\'application, le modèle du téléphone, la version d\'Android et l\'endroit du code en erreur, mais aucun échange ni donnée du compte. Vous le verrez avant de le publier, et il sera public.</string>
+    <string name="CrashReportButton">Signaler</string>
 </resources>

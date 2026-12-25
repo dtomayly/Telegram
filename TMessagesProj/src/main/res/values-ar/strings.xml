@@ -14,6 +14,10 @@
     <string name="NewVersionInfo">الإصدار %1$s • %2$s</string>
     <string name="NewVersionDownload">تنزيل</string>
     <string name="NewVersionChannel">تحديثات التطبيق</string>
+    <string name="ReportBug">الإبلاغ عن خطأ</string>
+    <string name="CrashReportTitle">تعطّل التطبيق في المرة السابقة</string>
+    <string name="CrashReportText">يمكنك الإبلاغ عن ذلك على GitHub. يتضمن البلاغ إصدار التطبيق وطراز الهاتف وإصدار أندرويد ومكان الخلل في الشيفرة، دون أي محادثات أو بيانات حساب. ستراه قبل نشره، وسيكون علنيًا.</string>
+    <string name="CrashReportButton">إبلاغ</string>
     <string name="LanguageName">العربية</string>
     <string name="English">الإنجليزية</string>
     <string name="LanguageNameInEnglish">Arabic</string>

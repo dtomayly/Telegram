@@ -5350,6 +5350,10 @@
     <string name="NewVersionInfo">Version %1$s • %2$s</string>
     <string name="NewVersionDownload">Download</string>
     <string name="NewVersionChannel">App updates</string>
+    <string name="ReportBug">Report a Bug</string>
+    <string name="CrashReportTitle">The app crashed last time</string>
+    <string name="CrashReportText">You can report it on GitHub. The report has the app version, phone model, Android version and where the code failed, but no chats or account data. You will see it before posting, and it will be public.</string>
+    <string name="CrashReportButton">Report</string>
     <string name="DismissRequest">Dismiss request</string>
     <string name="RequestedToJoinAt">requested to join %1$s</string>
     <string name="AddedBy">added by %1$s %2$s</string>

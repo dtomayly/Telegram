@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Verzia %1$s • %2$s</string>
     <string name="NewVersionDownload">Stiahnuť</string>
     <string name="NewVersionChannel">Aktualizácie aplikácie</string>
+    <string name="ReportBug">Nahlásiť chybu</string>
+    <string name="CrashReportTitle">Aplikácia minule spadla</string>
+    <string name="CrashReportText">Môžete to nahlásiť na GitHube. Hlásenie obsahuje verziu aplikácie, model telefónu, verziu Androidu a miesto chyby v kóde, ale žiadne čety ani údaje o účte. Pred odoslaním ho uvidíte a bude verejné.</string>
+    <string name="CrashReportButton">Nahlásiť</string>
 </resources>

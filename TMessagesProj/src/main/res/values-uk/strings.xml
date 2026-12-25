@@ -14,6 +14,10 @@
     <string name="NewVersionInfo">Версія %1$s • %2$s</string>
     <string name="NewVersionDownload">Завантажити</string>
     <string name="NewVersionChannel">Оновлення застосунку</string>
+    <string name="ReportBug">Повідомити про помилку</string>
+    <string name="CrashReportTitle">Минулого разу застосунок аварійно закрився</string>
+    <string name="CrashReportText">Про це можна повідомити на GitHub. У звіті будуть версія застосунку, модель телефону, версія Android і місце збою в коді, але не буде чатів і даних акаунта. Ви побачите його перед публікацією, і він буде загальнодоступним.</string>
+    <string name="CrashReportButton">Повідомити</string>
     <string name="LanguageName">Українська</string>
     <string name="English">Англійська</string>
     <string name="LanguageNameInEnglish">Ukrainian</string>

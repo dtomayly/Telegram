@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Versi %1$s • %2$s</string>
     <string name="NewVersionDownload">Unduh</string>
     <string name="NewVersionChannel">Pembaruan aplikasi</string>
+    <string name="ReportBug">Laporkan Bug</string>
+    <string name="CrashReportTitle">Aplikasi mogok terakhir kali</string>
+    <string name="CrashReportText">Anda dapat melaporkannya di GitHub. Laporan berisi versi aplikasi, model ponsel, versi Android, dan lokasi kesalahan dalam kode, tanpa obrolan atau data akun. Anda akan melihatnya sebelum dikirim, dan laporan itu bersifat publik.</string>
+    <string name="CrashReportButton">Laporkan</string>
 </resources>

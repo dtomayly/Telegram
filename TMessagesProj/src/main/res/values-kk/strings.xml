@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Нұсқа %1$s • %2$s</string>
     <string name="NewVersionDownload">Жүктеп алу</string>
     <string name="NewVersionChannel">Қолданба жаңартулары</string>
+    <string name="ReportBug">Қате туралы хабарлау</string>
+    <string name="CrashReportTitle">Өткен жолы қолданба апатты түрде жабылды</string>
+    <string name="CrashReportText">Бұл туралы GitHub-та хабарлауға болады. Есепте қолданба нұсқасы, телефон үлгісі, Android нұсқасы және кодтағы қате орны бар, бірақ чаттар мен аккаунт деректері жоқ. Жарияламас бұрын оны көресіз, және ол жалпыға қолжетімді болады.</string>
+    <string name="CrashReportButton">Хабарлау</string>
 </resources>

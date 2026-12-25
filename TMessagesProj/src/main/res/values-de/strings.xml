@@ -14,6 +14,10 @@
     <string name="NewVersionInfo">Version %1$s • %2$s</string>
     <string name="NewVersionDownload">Herunterladen</string>
     <string name="NewVersionChannel">App-Updates</string>
+    <string name="ReportBug">Fehler melden</string>
+    <string name="CrashReportTitle">Die App ist beim letzten Mal abgestürzt</string>
+    <string name="CrashReportText">Du kannst das auf GitHub melden. Der Bericht enthält App-Version, Handymodell, Android-Version und die Fehlerstelle im Code, aber keine Chats oder Kontodaten. Du siehst ihn vor dem Absenden, und er ist öffentlich.</string>
+    <string name="CrashReportButton">Melden</string>
     <string name="LanguageName">Deutsch</string>
     <string name="English">Englisch</string>
     <string name="LanguageNameInEnglish">German</string>

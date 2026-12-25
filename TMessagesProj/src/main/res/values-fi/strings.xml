@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Versio %1$s • %2$s</string>
     <string name="NewVersionDownload">Lataa</string>
     <string name="NewVersionChannel">Sovelluspäivitykset</string>
+    <string name="ReportBug">Ilmoita virheestä</string>
+    <string name="CrashReportTitle">Sovellus kaatui viime kerralla</string>
+    <string name="CrashReportText">Voit ilmoittaa siitä GitHubissa. Ilmoituksessa on sovelluksen versio, puhelimen malli, Android-versio ja virheen paikka koodissa, mutta ei keskusteluja eikä tilitietoja. Näet sen ennen julkaisua, ja se on julkinen.</string>
+    <string name="CrashReportButton">Ilmoita</string>
 </resources>

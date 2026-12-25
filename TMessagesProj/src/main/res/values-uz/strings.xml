@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Versiya %1$s • %2$s</string>
     <string name="NewVersionDownload">Yuklab olish</string>
     <string name="NewVersionChannel">Ilova yangilanishlari</string>
+    <string name="ReportBug">Xato haqida xabar berish</string>
+    <string name="CrashReportTitle">O‘tgan safar ilova ishdan chiqdi</string>
+    <string name="CrashReportText">Bu haqda GitHub’da xabar berishingiz mumkin. Hisobotda ilova versiyasi, telefon modeli, Android versiyasi va koddagi xato joyi bo‘ladi, chatlar yoki hisob ma’lumotlari bo‘lmaydi. Uni e’lon qilishdan oldin ko‘rasiz va u ommaviy bo‘ladi.</string>
+    <string name="CrashReportButton">Xabar berish</string>
 </resources>

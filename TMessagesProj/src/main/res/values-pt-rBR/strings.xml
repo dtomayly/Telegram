@@ -14,6 +14,10 @@
     <string name="NewVersionInfo">Versão %1$s • %2$s</string>
     <string name="NewVersionDownload">Baixar</string>
     <string name="NewVersionChannel">Atualizações do app</string>
+    <string name="ReportBug">Relatar um erro</string>
+    <string name="CrashReportTitle">O app travou na última vez</string>
+    <string name="CrashReportText">Você pode relatar no GitHub. O relatório inclui a versão do app, o modelo do celular, a versão do Android e onde o código falhou, mas nenhum chat ou dado da conta. Você o verá antes de publicar, e ele será público.</string>
+    <string name="CrashReportButton">Relatar</string>
     <string name="LanguageName">Português (Brasil)</string>
     <string name="English">Inglês</string>
     <string name="LanguageNameInEnglish">Portuguese (Brazil)</string>

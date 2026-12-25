@@ -28,7 +28,7 @@ import java.net.URL;
  */
 public class AppUpdateChecker extends BroadcastReceiver {
 
-    private static final String REPOSITORY = "dtomayly/Telegram";
+    static final String REPOSITORY = "dtomayly/Telegram";
     private static final long CHECK_INTERVAL = 6 * 60 * 60 * 1000L;
     private static final long RETRY_INTERVAL = 10 * 60 * 1000L;
 

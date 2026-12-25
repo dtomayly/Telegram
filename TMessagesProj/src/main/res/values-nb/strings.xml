@@ -12,4 +12,8 @@
     <string name="NewVersionInfo">Versjon %1$s • %2$s</string>
     <string name="NewVersionDownload">Last ned</string>
     <string name="NewVersionChannel">Appoppdateringer</string>
+    <string name="ReportBug">Rapporter en feil</string>
+    <string name="CrashReportTitle">Appen krasjet forrige gang</string>
+    <string name="CrashReportText">Du kan rapportere det på GitHub. Rapporten inneholder appversjon, telefonmodell, Android-versjon og hvor koden feilet, men ingen chatter eller kontodata. Du ser den før du publiserer, og den blir offentlig.</string>
+    <string name="CrashReportButton">Rapporter</string>
 </resources>
