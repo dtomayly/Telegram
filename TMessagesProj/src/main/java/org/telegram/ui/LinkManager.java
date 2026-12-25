@@ -429,7 +429,11 @@ public class LinkManager {
 
             if (mainFragment != null) {
                 if ("search".equalsIgnoreCase(second)) {
-                    mainFragment.viewPager.scrollToPosition(2);
+                    if (SharedConfig.showBottomBar) {
+                        mainFragment.viewPager.scrollToPosition(2);
+                    } else if (mainFragment.getDialogsActivity() != null) {
+                        mainFragment.getDialogsActivity().search("", true);
+                    }
                     return true;
                 }
             }

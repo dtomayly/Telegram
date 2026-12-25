@@ -118,6 +118,12 @@ public class SwipeGestureSettingsView extends FrameLayout implements Theme.Color
             swapIcons();
 
             SharedConfig.updateChatListSwipeSetting(newVal);
+            if (newVal == SWIPE_GESTURE_FOLDERS) {
+                SharedConfig.setFolderSwipes(true);
+            } else if (SharedConfig.hasChatFolders(currentAccount)) {
+                SharedConfig.setFolderSwipes(false);
+            }
+            onActionChanged();
             invalidate();
             try {
                 picker.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
@@ -147,6 +153,21 @@ public class SwipeGestureSettingsView extends FrameLayout implements Theme.Color
         progressToSwipeFolders = picker.getValue() == SWIPE_GESTURE_FOLDERS ? 1f : 0;
         currentIconValue = picker.getValue();
 
+    }
+
+    /** The user chose another action, which may have switched {@link SharedConfig#folderSwipes}. */
+    protected void onActionChanged() {
+
+    }
+
+    /** Shows the action in use, after it was changed elsewhere. */
+    public void updateAction(int currentAccount) {
+        final int action = SharedConfig.getChatSwipeAction(currentAccount);
+        if (picker.getValue() != action) {
+            picker.setValue(action);
+            swapIcons();
+            invalidate();
+        }
     }
 
     int currentIconValue;

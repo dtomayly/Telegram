@@ -143,6 +143,7 @@ import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
+import org.telegram.messenger.VoiceProgressStore;
 import org.telegram.messenger.WebFile;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.utils.Choreographer60FpsContent;
@@ -11189,7 +11190,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             return;
         }
         currentMessageObject.audioProgress = progress;
-        MediaController.getInstance().seekToProgress(currentMessageObject, progress);
+        if (!MediaController.getInstance().seekToProgress(currentMessageObject, progress)) {
+            VoiceProgressStore.save(currentMessageObject, progress); // not playing: it will start from here
+        }
         updatePlayingMessageProgress();
     }
 

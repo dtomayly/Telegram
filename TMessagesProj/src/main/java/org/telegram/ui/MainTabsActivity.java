@@ -173,7 +173,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         Bulletin.Delegate delegate = new Bulletin.Delegate() {
             @Override
             public int getBottomOffset(int tag) {
-                return navigationBarHeight + dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN);
+                return navigationBarHeight + (SharedConfig.showBottomBar ? dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN) : 0);
             }
         };
 
@@ -365,6 +365,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
     @Override
     public View createView(Context context) {
+        if (!SharedConfig.showBottomBar) {
+            initialFragmentPosition = positionChats(); // the bar was hidden while another tab was open: nothing leads out of it
+        }
         super.createView(context);
         tabletLayout = false;
 
@@ -451,6 +454,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabsViewWrapper.setOnClickListener(v -> {});
         tabsViewWrapper.addView(tabsView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
         tabsViewWrapper.setClipToPadding(false);
+        tabsViewWrapper.setVisibility(SharedConfig.showBottomBar ? View.VISIBLE : View.GONE);
         contentView.addView(tabsViewWrapper, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM));
 
         updateLayoutWrapper = new UpdateLayoutWrapper(context);
@@ -676,10 +680,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         }
     }
 
-    public boolean openAccountSelector(View button) {
+    /** The accounts that are logged in, in the order they were added. */
+    private static ArrayList<Integer> getSortedAccounts() {
         final ArrayList<Integer> accountNumbers = new ArrayList<>();
-
-        accountNumbers.clear();
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
             if (UserConfig.getInstance(a).isClientActivated()) {
                 accountNumbers.add(a);
@@ -695,6 +698,26 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             }
             return 0;
         });
+        return accountNumbers;
+    }
+
+    private void switchAccount(boolean next) {
+        final ArrayList<Integer> accountNumbers = getSortedAccounts();
+        final int index = accountNumbers.indexOf(currentAccount), count = accountNumbers.size();
+        if (index < 0 || count < 2) {
+            return;
+        }
+        final int account = accountNumbers.get((index + (next ? 1 : count - 1)) % count);
+        // after the touch that asked for it: the switch destroys the touched view
+        AndroidUtilities.runOnUIThread(() -> {
+            if (LaunchActivity.instance != null) {
+                LaunchActivity.instance.switchToAccount(account, true);
+            }
+        });
+    }
+
+    public boolean openAccountSelector(View button) {
+        final ArrayList<Integer> accountNumbers = getSortedAccounts();
 
         ItemOptions o = ItemOptions.makeOptions(this, button);
         if (UserConfig.getActivatedAccountsCount() < UserConfig.MAX_ACCOUNT_COUNT) {
@@ -985,6 +1008,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     }
 
     private boolean canScrollInternal(MotionEvent ev, boolean forward) {
+        if (!SharedConfig.showBottomBar) {
+            return false;
+        }
         final BaseFragment fragment = getCurrentVisibleFragment();
         if (fragment instanceof TabFragmentDelegate) {
             final TabFragmentDelegate delegate = (TabFragmentDelegate) fragment;
@@ -1017,7 +1043,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         ViewGroup.MarginLayoutParams lp;
         {
-            final int height = navigationBarHeight + updateLayoutHeight + dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS);
+            final int height = navigationBarHeight + updateLayoutHeight + (SharedConfig.showBottomBar ? dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS) : 0);
             lp = (ViewGroup.MarginLayoutParams) fadeView.getLayoutParams();
             if (lp.height != height) {
                 lp.height = height;
@@ -1087,6 +1113,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         } else if (id == NotificationCenter.mainUserInfoChanged) {
             if (tabs != null && tabs[INDEX_PROFILE] != null) {
                 tabs[INDEX_PROFILE].updateUserAvatar(currentAccount);
+            }
+            if (dialogsActivity != null) {
+                dialogsActivity.updateAccountAvatar();
             }
         } else if (id == NotificationCenter.contactsPermissionBadgeCheck) {
             checkContactsTabBadge();
@@ -1279,6 +1308,16 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         public void setTabsVisible(boolean visible) {
             animatorTabsVisible.setValue(visible, true);
         }
+
+        @Override
+        public void openAccountSelector(View anchor) {
+            MainTabsActivity.this.openAccountSelector(anchor);
+        }
+
+        @Override
+        public void switchAccount(boolean next) {
+            MainTabsActivity.this.switchAccount(next);
+        }
     }
 
 
@@ -1326,7 +1365,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private boolean accountSwitchHintShown;
 
     private void showAccountChangeHint() {
-        if (accountSwitchHintShown) return;
+        if (!SharedConfig.showBottomBar || accountSwitchHintShown) return; // it points at the Profile tab
 
         if (accountSwitchHint == null && HintsController.Hint.AccountSwitchHint.show()) {
             AndroidUtilities.runOnUIThread(() -> {
@@ -1385,7 +1424,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
     /** The tabs go to the capture of the page under them: the full width, the place of the shown tabs whatever they do. */
     private void blur3_updateFragmentsGlass() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || iBlur3SourceTabGlass == null || contentView == null) {
+        if (!SharedConfig.showBottomBar || Build.VERSION.SDK_INT < Build.VERSION_CODES.S || iBlur3SourceTabGlass == null || contentView == null) {
             return;
         }
 
@@ -1409,7 +1448,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     }
 
     private void blur3_invalidateBlur() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || iBlur3SourceTabGlass == null || fragmentView == null) {
+        if (!SharedConfig.showBottomBar || Build.VERSION.SDK_INT < Build.VERSION_CODES.S || iBlur3SourceTabGlass == null || fragmentView == null) {
             return;
         }
 

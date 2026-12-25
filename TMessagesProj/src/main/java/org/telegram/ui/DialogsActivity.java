@@ -184,6 +184,7 @@ import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.AnimationProperties;
 import org.telegram.ui.Components.ArchiveHelp;
+import org.telegram.ui.Components.AccountAvatarView;
 import org.telegram.ui.Components.AvatarDrawable;
 import org.telegram.ui.Components.BackupImageView;
 import org.telegram.ui.Components.BlurredRecyclerView;
@@ -702,6 +703,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private TLRPC.Chat community;
     private TLRPC.ChatFull communityFull;
     private BackupImageView communityAvatarImage;
+    /** The room the account's avatar takes before the title. */
+    private static final int ACCOUNT_AVATAR_SPACE = 34;
+    private boolean accountAvatarVisible;
+    private AccountAvatarView accountAvatarView;
+    private AvatarDrawable accountAvatarDrawable;
     private AvatarDrawable communityAvatarDrawable;
 
     private final static int pin = 100;
@@ -1349,7 +1355,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                             ) && (
                             initialDialogsType == DIALOGS_TYPE_FORWARD ||
                                     SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS ||
-                                    SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_ARCHIVE &&
+                                    SharedConfig.folderSwipes && SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_ARCHIVE &&
                                             viewPages[0] != null && (viewPages[0].dialogsAdapter.getDialogsType() == 7 || viewPages[0].dialogsAdapter.getDialogsType() == 8))
             ) {
                 if (ev != null) {
@@ -2885,8 +2891,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
 
         BirthdayController.getInstance(currentAccount).check();
-        additionNavigationBarHeight = hasMainTabs ? dp(MAIN_TABS_HEIGHT_WITH_MARGINS) : 0;
-        additionFloatingButtonOffset = hasMainTabs ? dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN) : 0;
 
         return true;
     }
@@ -3127,6 +3131,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         pacmanAnimation = null;
         filterTabsView = null;
         selectedDialogs.clear();
+
+        // here and not in onFragmentCreate(): the views are created again when the bar is shown or hidden in Chat Settings
+        final boolean hasTabBar = hasMainTabs && SharedConfig.showBottomBar;
+        additionNavigationBarHeight = hasTabBar ? dp(MAIN_TABS_HEIGHT_WITH_MARGINS) : 0;
+        additionFloatingButtonOffset = hasTabBar ? dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN) : 0;
+        accountAvatarView = null;
+        storyHint = null;
+        accountAvatarVisible = false;
 
         maximumVelocity = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
 
@@ -3447,6 +3459,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 actionBar.setTitle(ssb, statusDrawable);
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
+                if (hasMainTabs && !SharedConfig.showBottomBar) {
+                    createAccountAvatar(context, actionBar);
+                }
             }
             if (folderId == 0) {
                 actionBar.setSupportsHolidayImage(true);
@@ -4692,7 +4707,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             }
         });
 
-        if (!isArchive() && initialDialogsType == DIALOGS_TYPE_DEFAULT) {
+        if (SharedConfig.showComposeButtons && !isArchive() && initialDialogsType == DIALOGS_TYPE_DEFAULT) {
             if (MessagesController.getInstance(currentAccount).getMainSettings().getBoolean("storyhint", true)) {
                 storyHint = new HintView2(context, HintView2.DIRECTION_RIGHT)
                         .setRounding(8)
@@ -5258,6 +5273,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         };
         dialogStoriesCell.setActionBar(actionBar);
         dialogStoriesCell.setMenuItemsOffset(isArchive() ? dp(68) : dpf2(16.66f));
+        dialogStoriesCell.setHeaderOffset(accountAvatarVisible ? dp(ACCOUNT_AVATAR_SPACE) : 0);
         dialogStoriesCell.allowGlobalUpdates = false;
         dialogStoriesCell.setVisibility(View.GONE);
         animateToHasStories = false;
@@ -7010,6 +7026,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onResume() {
         super.onResume();
+        checkAccountAvatarVisible(actionBar);
         listViewTick();
         if (dialogStoriesCell != null) {
             dialogStoriesCell.onResume();
@@ -8864,10 +8881,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         final boolean isVisible = !(onlySelect && initialDialogsType != 10 || folderId != 0 || communityId != 0 || inPreviewMode || (searching && !onlySelect) || floatingButtonHidden);
 
         if (floatingButton3 != null) {
-            floatingButton3.setButtonVisible(isVisible, animated);
+            floatingButton3.setButtonVisible(isVisible && (SharedConfig.showComposeButtons || initialDialogsType == DIALOGS_TYPE_WIDGET), animated);
         }
         if (floatingButtonStories != null) {
-            floatingButtonStories.setButtonVisible(isVisible, animated);
+            floatingButtonStories.setButtonVisible(isVisible && SharedConfig.showComposeButtons, animated);
         }
     }
 
@@ -10778,6 +10795,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 }
             }
             updateStatus(UserConfig.getInstance(account).getCurrentUser(), true);
+            if ((mask & (MessagesController.UPDATE_MASK_AVATAR | MessagesController.UPDATE_MASK_NAME)) != 0) {
+                updateAccountAvatar();
+            }
         } else if (id == NotificationCenter.appDidLogout) {
             dialogsLoaded[currentAccount] = false;
         } else if (id == NotificationCenter.encryptedChatUpdated) {
@@ -13593,6 +13613,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             return;
         }
 
+        if (!SharedConfig.showBottomBar || getMessagesController().callsTabShown()) { // else it has a tab
+            io.add(R.drawable.msg_settings_old, getString(R.string.Settings), () -> {
+                presentFragment(new SettingsActivity());
+            });
+        }
+
         final boolean isCurrentThemeDark;
         if (resourceProvider != null) {
             isCurrentThemeDark = resourceProvider.isDark();
@@ -13683,11 +13709,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
             }
-        }
-        if (getMessagesController().callsTabShown()) {
-            io.add(R.drawable.msg_settings_old, getString(R.string.Settings), () -> {
-                presentFragment(new SettingsActivity());
-            });
         }
 
         if (proxyMenuSubItem != null) {
@@ -14017,6 +14038,69 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         final float factor3 = 1f - animatorDoneButtonVisible.getFloatValue();
         final float factor = Math.max(progressToActionMode, factor1 * factor2 * factor3);
         FragmentFloatingButton.setAnimatedVisibility(actionBar.getBackButton(), factor);
+
+        final float actionMode = Math.max(progressToActionMode, animatorActionModeVisible.getFloatValue());
+        FragmentFloatingButton.setAnimatedVisibility(accountAvatarView, accountAvatarVisible ? factor1 * factor2 * factor3 * (1f - actionMode) : 0);
+    }
+
+    private void createAccountAvatar(Context context, ActionBar actionBar) {
+        accountAvatarDrawable = new AvatarDrawable();
+        accountAvatarDrawable.setTextSize(dp(11));
+        accountAvatarView = new AccountAvatarView(context, next -> {
+            if (mainTabsActivityController != null) {
+                mainTabsActivityController.switchAccount(next);
+            }
+        });
+        // As large as the collapsed stories next to it; the view itself is larger, to be easy to touch.
+        final int size = dp(DialogStoriesCell.COLLAPSED_SIZE);
+        accountAvatarView.setSize(size, size);
+        accountAvatarView.setRoundRadius(size / 2);
+        accountAvatarView.setContentDescription(getString(R.string.MyProfile));
+        accountAvatarView.setOnClickListener(v -> {
+            final Bundle args = new Bundle();
+            args.putLong("user_id", getUserConfig().getClientUserId());
+            args.putBoolean("my_profile", true);
+            presentFragment(new ProfileActivity(args));
+        });
+        accountAvatarView.setOnLongClickListener(v -> {
+            if (mainTabsActivityController != null) {
+                mainTabsActivityController.openAccountSelector(v);
+            }
+            return true;
+        });
+        accountAvatarView.setVisibility(View.GONE);
+        actionBar.addView(accountAvatarView, LayoutHelper.createFrame(40, 40, Gravity.BOTTOM | Gravity.LEFT, 10, 0, 0, 8));
+        updateAccountAvatar();
+        checkAccountAvatarVisible(actionBar);
+    }
+
+    /** With a single account there is nothing to switch: the title takes the place of the avatar. */
+    private void checkAccountAvatarVisible(ActionBar actionBar) {
+        final boolean visible = UserConfig.getActivatedAccountsCount() > 1;
+        if (accountAvatarView == null || actionBar == null || accountAvatarVisible == visible) {
+            return;
+        }
+        accountAvatarVisible = visible;
+        accountAvatarView.setVisibility(visible ? View.VISIBLE : View.GONE);
+        final int space = visible ? dp(ACCOUNT_AVATAR_SPACE) : 0;
+        actionBar.setAdditionalTextLeft(space);
+        actionBar.setTitleRightMargin(space); // the title is measured without the additional left
+        actionBar.requestLayout();
+        if (dialogStoriesCell != null) {
+            dialogStoriesCell.setHeaderOffset(space);
+            dialogStoriesCell.invalidate();
+        }
+        checkUi_itemBackButtonVisibility();
+    }
+
+    public void updateAccountAvatar() {
+        if (accountAvatarView == null) {
+            return;
+        }
+        final TLRPC.User user = getUserConfig().getCurrentUser();
+        accountAvatarDrawable.setInfo(currentAccount, user);
+        accountAvatarView.getImageReceiver().setCurrentAccount(currentAccount);
+        accountAvatarView.setForUserOrChat(user, accountAvatarDrawable);
     }
 
     private void checkUi_itemOptionsVisibility() {

@@ -75,6 +75,7 @@ import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.EmojiThemes;
+import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.ActionBar.ThemeColors;
@@ -166,6 +167,9 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
     private int raiseToListenRow;
     private int nextMediaTapRow;
     private int sendByEnterRow;
+    private int bottomBarRow;
+    private int composeButtonsRow;
+    private int folderSwipesRow;
     private int saveToGalleryOption1Row;
     private int saveToGalleryOption2Row;
     private int saveToGallerySectionRow;
@@ -697,6 +701,9 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         raiseToListenRow = -1;
         nextMediaTapRow = -1;
         sendByEnterRow = -1;
+        bottomBarRow = -1;
+        composeButtonsRow = -1;
+        folderSwipesRow = -1;
         saveToGalleryOption1Row = -1;
         saveToGalleryOption2Row = -1;
         saveToGallerySectionRow = -1;
@@ -806,6 +813,9 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
             mediaSoundSectionRow = rowCount++;
 
             otherHeaderRow = rowCount++;
+            bottomBarRow = rowCount++;
+            composeButtonsRow = rowCount++;
+            folderSwipesRow = rowCount++;
             directShareRow = rowCount++;
             TL_account.contentSettings contentSettings = getMessagesController().getContentSettings();
             if (contentSettings != null && contentSettings.sensitive_can_change) {
@@ -1046,6 +1056,20 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
     @Override
     protected boolean useSimpleActionBar() {
         return true;
+    }
+
+    /** Creates the views of the screens under this one again, for a setting that changes the main screen. */
+    private void rebuildMainScreen() {
+        final LaunchActivity launchActivity = LaunchActivity.instance;
+        if (launchActivity == null) {
+            return;
+        }
+        launchActivity.rebuildAllFragments(false);
+        final INavigationLayout mainLayout = launchActivity.getActionBarLayout();
+        if (AndroidUtilities.isTablet() && mainLayout != null && mainLayout != parentLayout) {
+            // there the main screen is the last one of its own layout, which the call above leaves as it is
+            mainLayout.rebuildFragments(INavigationLayout.REBUILD_FLAG_REBUILD_LAST);
+        }
     }
 
     @Override
@@ -1423,6 +1447,24 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                         .create();
                 dialogRef.set(dialog);
                 showDialog(dialog);
+            } else if (position == bottomBarRow) {
+                SharedConfig.toggleShowBottomBar();
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(SharedConfig.showBottomBar);
+                }
+                rebuildMainScreen();
+            } else if (position == composeButtonsRow) {
+                SharedConfig.toggleShowComposeButtons();
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(SharedConfig.showComposeButtons);
+                }
+                rebuildMainScreen();
+            } else if (position == folderSwipesRow) {
+                SharedConfig.setFolderSwipes(!SharedConfig.folderSwipes);
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(SharedConfig.folderSwipes);
+                }
+                listAdapter.notifyItemChanged(swipeGestureRow);
             } else if (position == directShareRow) {
                 SharedConfig.toggleDirectShare();
                 if (view instanceof TextCheckCell) {
@@ -2536,7 +2578,23 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                     view = new TextCell(mContext);
                     break;
                 case TYPE_SWIPE_GESTURE:
-                    view = new SwipeGestureSettingsView(mContext, currentAccount);
+                    view = new SwipeGestureSettingsView(mContext, currentAccount) {
+                        private boolean shownFolderSwipes = SharedConfig.folderSwipes;
+
+                        @Override
+                        protected void onActionChanged() {
+                            if (shownFolderSwipes != SharedConfig.folderSwipes) {
+                                shownFolderSwipes = SharedConfig.folderSwipes;
+                                notifyItemChanged(folderSwipesRow);
+                            }
+                        }
+
+                        @Override
+                        public void updateAction(int currentAccount) {
+                            shownFolderSwipes = SharedConfig.folderSwipes;
+                            super.updateAction(currentAccount);
+                        }
+                    };
                     break;
                 case TYPE_THEME_PREVIEW:
                     ThemePreviewMessagesCell messagesCell = new ThemePreviewMessagesCell(mContext, parentLayout, 0) {
@@ -2699,6 +2757,10 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                     cell.setProgress(Theme.autoNightBrighnessThreshold);
                     break;
                 }
+                case TYPE_SWIPE_GESTURE: {
+                    ((SwipeGestureSettingsView) holder.itemView).updateAction(currentAccount);
+                    break;
+                }
                 case TYPE_TEXT_CHECK: {
                     TextCheckCell textCheckCell = (TextCheckCell) holder.itemView;
                     if (position == scheduleLocationRow) {
@@ -2719,6 +2781,12 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                         textCheckCell.setTextAndValueAndCheck(getString(R.string.PauseMusicOnRecord), getString("PauseMusicOnRecordInfo", R.string.PauseMusicOnRecordInfo), SharedConfig.pauseMusicOnRecord, true, true);
                     } else if (position == pauseOnMediaRow) {
                         textCheckCell.setTextAndCheck(getString(R.string.PauseMusicOnMedia), SharedConfig.pauseMusicOnMedia, true);
+                    } else if (position == bottomBarRow) {
+                        textCheckCell.setTextAndValueAndCheck(getString(R.string.ShowBottomBar), getString(R.string.ShowBottomBarInfo), SharedConfig.showBottomBar, true, true);
+                    } else if (position == composeButtonsRow) {
+                        textCheckCell.setTextAndValueAndCheck(getString(R.string.ShowComposeButtons), getString(R.string.ShowComposeButtonsInfo), SharedConfig.showComposeButtons, true, true);
+                    } else if (position == folderSwipesRow) {
+                        textCheckCell.setTextAndValueAndCheck(getString(R.string.FolderSwipes), getString(R.string.FolderSwipesInfo), SharedConfig.folderSwipes, true, true);
                     } else if (position == directShareRow) {
                         textCheckCell.setTextAndValueAndCheck(getString("DirectShare", R.string.DirectShare), getString("DirectShareInfo", R.string.DirectShareInfo), SharedConfig.directShare, false, true);
                     } else if (position == sensitiveContentRow) {
@@ -2863,6 +2931,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
             } else if (position == automaticBrightnessRow) {
                 return TYPE_BRIGHTNESS;
             } else if (position == scheduleLocationRow || position == sendByEnterRow ||
+                    position == bottomBarRow || position == composeButtonsRow || position == folderSwipesRow ||
                     position == raiseToSpeakRow || position == raiseToListenRow || position == pauseOnRecordRow ||
                     position == directShareRow || position == pauseOnMediaRow || position == nextMediaTapRow || position == sensitiveContentRow) {
                 return TYPE_TEXT_CHECK;

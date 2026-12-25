@@ -299,6 +299,15 @@ public class SharedConfig {
     public static boolean saveStreamMedia = true;
     public static boolean pauseMusicOnRecord = false;
     public static boolean pauseMusicOnMedia = false;
+    /**
+     * The floating bar with Chats, Contacts, Settings and Profile. Without it the main screen always shows the chats, the
+     * accounts are on the avatar in its header and Settings is in its menu.
+     */
+    public static boolean showBottomBar = false;
+    /** The "new message" and "new story" buttons over the chat list. */
+    public static boolean showComposeButtons = false;
+    /** With folders, a swipe over the chat list goes to the next or the previous one, whatever action is chosen for chats. */
+    public static boolean folderSwipes = true;
     public static boolean compactMode = false;
     public static boolean noiseSupression;
     public static boolean debugWebView;
@@ -625,6 +634,9 @@ public class SharedConfig {
             saveStreamMedia = preferences.getBoolean("saveStreamMedia", true);
             pauseMusicOnRecord = preferences.getBoolean("pauseMusicOnRecord", true);
             pauseMusicOnMedia = preferences.getBoolean("pauseMusicOnMedia", false);
+            showBottomBar = preferences.getBoolean("showBottomBar", false);
+            showComposeButtons = preferences.getBoolean("showComposeButtons", false);
+            folderSwipes = preferences.getBoolean("folderSwipes", true);
             // compact mode is still in development: private beta only
             compactMode = preferences.getBoolean("compactMode", false);
             forceDisableTabletMode = preferences.getBoolean("forceDisableTabletMode", false);
@@ -1379,6 +1391,24 @@ public class SharedConfig {
         editor.apply();
     }
 
+    public static void toggleShowBottomBar() {
+        showBottomBar = !showBottomBar;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("showBottomBar", showBottomBar).apply();
+    }
+
+    public static void toggleShowComposeButtons() {
+        showComposeButtons = !showComposeButtons;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("showComposeButtons", showComposeButtons).apply();
+    }
+
+    public static void setFolderSwipes(boolean value) {
+        if (folderSwipes == value) {
+            return;
+        }
+        folderSwipes = value;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("folderSwipes", folderSwipes).apply();
+    }
+
     /** Compact mode of a dialog: the app's setting, and agent bot chats are always compact. */
     public static boolean isCompactMode(int currentAccount, long dialogId) {
         return compactMode || dialogId > 0 && AppGlobalConfig.getInstance(currentAccount).agentBotIds.contains(dialogId);
@@ -1566,7 +1596,23 @@ public class SharedConfig {
         });
     }
 
+    /** Whether the account has a folder besides All Chats. */
+    public static boolean hasChatFolders(int currentAccount) {
+        for (MessagesController.DialogFilter filter : MessagesController.getInstance(currentAccount).dialogFilters) {
+            if (!filter.isDefault()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static int getChatSwipeAction(int currentAccount) {
+        if (!folderSwipes) {
+            return chatSwipeAction >= 0 && chatSwipeAction != SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS ? chatSwipeAction : SwipeGestureSettingsView.SWIPE_GESTURE_ARCHIVE;
+        }
+        if (hasChatFolders(currentAccount)) {
+            return SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS;
+        }
         if (chatSwipeAction >= 0) {
             if (chatSwipeAction == SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS && MessagesController.getInstance(currentAccount).dialogFilters.isEmpty()) {
                 return SwipeGestureSettingsView.SWIPE_GESTURE_ARCHIVE;

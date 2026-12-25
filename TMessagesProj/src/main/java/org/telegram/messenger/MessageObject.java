@@ -2129,6 +2129,7 @@ public class MessageObject {
             createPathThumb();
         }
         layoutCreated = generateLayout;
+        restoreSavedProgress();
         generateThumbs(false);
         if (checkMediaExists) {
             checkMediaExistance();
@@ -8208,6 +8209,16 @@ public class MessageObject {
         audioProgress = 0.0f;
         audioProgressSec = 0;
         bufferedProgress = 0.0f;
+        restoreSavedProgress();
+    }
+
+    /** A voice or round message that is not playing shows where it was left. */
+    private void restoreSavedProgress() {
+        final float saved = VoiceProgressStore.get(this);
+        if (saved > 0) {
+            audioProgress = saved;
+            audioProgressSec = (int) (getDuration() * saved);
+        }
     }
 
     private boolean addEntitiesToText(CharSequence text, boolean useManualParse) {

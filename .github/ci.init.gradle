@@ -1,0 +1,13 @@
+// Settings of the GitHub build only (see workflows/build-apk.yml): one NDK for all modules, one processor type,
+// and few native compilers at once, so the runner keeps enough memory for Gradle.
+gradle.beforeProject { p ->
+    ['com.android.library', 'com.android.application'].each { id ->
+        p.pluginManager.withPlugin(id) {
+            def android = p.extensions.getByName('android')
+            android.ndkVersion = '27.2.12479018' // the Media3 modules would download another one
+            if (id == 'com.android.library') android.defaultConfig.ndk.abiFilters('arm64-v8a')
+            android.defaultConfig.externalNativeBuild.cmake.arguments(
+                '-DCMAKE_JOB_POOLS=compile=4;link=1', '-DCMAKE_JOB_POOL_COMPILE=compile', '-DCMAKE_JOB_POOL_LINK=link')
+        }
+    }
+}

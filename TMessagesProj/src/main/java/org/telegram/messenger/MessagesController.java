@@ -765,6 +765,11 @@ public class MessagesController extends BaseController implements NotificationCe
         return currentUser != null && currentUser.premium && !isSupportUser(currentUser);
     }
 
+    /** Animated profile pictures play for everyone who has one, not only for Premium users. */
+    public boolean canAnimateAvatar(TLRPC.User user) {
+        return user != null && !isSupportUser(user);
+    }
+
     public boolean didPressTranscribeButtonEnough() {
         return transcribeButtonPressed >= 2;
     }
@@ -1658,6 +1663,9 @@ public class MessagesController extends BaseController implements NotificationCe
         promoDialogId = mainPreferences.getLong("proxy_dialog", 0);
         nextPromoInfoCheckTime = mainPreferences.getInt("nextPromoInfoCheckTime", 0);
         promoDialogType = mainPreferences.getInt("promo_dialog_type", 0);
+        if (BuildVars.HIDE_ADS && promoDialogType != PROMO_TYPE_PSA) {
+            promoDialogId = 0;
+        }
         promoPsaMessage = mainPreferences.getString("promo_psa_message", null);
         promoPsaType = mainPreferences.getString("promo_psa_type", null);
         proxyDialogAddress = mainPreferences.getString("proxyDialogAddress", null);
@@ -2394,7 +2402,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (unreadOnlyFilterIds.contains(0)) {
             sortDialogs(null); // the All chats tab may appear with the first folder
         }
-        if (dialogFilters.size() == 1 && SharedConfig.getChatSwipeAction(currentAccount) != SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS) {
+        if (SharedConfig.folderSwipes && dialogFilters.size() == 1 && SharedConfig.getChatSwipeAction(currentAccount) != SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS) {
             SharedConfig.updateChatListSwipeSetting(SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS);
         }
         lockFiltersInternal();
@@ -9056,6 +9064,11 @@ public class MessagesController extends BaseController implements NotificationCe
                     promoPsaType = res.psa_type;
                 } else {
                     promoDialogType = PROMO_TYPE_OTHER;
+                }
+                if (BuildVars.HIDE_ADS && promoDialogType != PROMO_TYPE_PSA) {
+                    // Only the promoted chat is dropped: the suggestions in the same answer are still applied below.
+                    promoDialogId = 0;
+                    noDialog = true;
                 }
                 proxyDialogAddress = proxyAddress + proxySecret;
                 promoPsaMessage = res.psa_message;
@@ -19904,6 +19917,9 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public SponsoredMessagesInfo getSponsoredMessages(long dialogId) {
+        if (BuildVars.HIDE_ADS) {
+            return null;
+        }
         SponsoredMessagesInfo info = sponsoredMessages.get(dialogId);
         if (info != null && (info.loading || Math.abs(SystemClock.elapsedRealtime() - info.loadTime) <= 5 * 60 * 1000)) {
             return info;

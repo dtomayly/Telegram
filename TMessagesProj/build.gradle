@@ -162,6 +162,10 @@ android {
 
         multiDexEnabled true
 
+        // Your own keys from my.telegram.org, kept in the git-ignored local.properties. 0 / empty: the sample ones in BuildVars.
+        buildConfigField "int", "TELEGRAM_API_ID", (getProps("TELEGRAM_API_ID") ?: "0").toString().trim()
+        buildConfigField "String", "TELEGRAM_API_HASH", "\"" + (getProps("TELEGRAM_API_HASH") ?: "").toString().trim() + "\""
+
         externalNativeBuild {
             cmake {
                 version '3.22.1'

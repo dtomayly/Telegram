@@ -21,6 +21,16 @@ dependencies {
     implementation files('../TMessagesProj/libs/libgsaverification-client.aar')
 }
 
+// SIGNING_STORE_FILE in local.properties: the path of an Android debug keystore to sign with. Without it the APK gets the
+// sample key of this repository, which is public.
+def ownStoreFile = null
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    def localProps = new Properties()
+    localPropsFile.withInputStream { localProps.load(it) }
+    ownStoreFile = localProps['SIGNING_STORE_FILE']
+}
+
 android {
     compileSdk 36
     buildToolsVersion '36.0.0'
@@ -58,6 +68,15 @@ android {
             keyAlias RELEASE_KEY_ALIAS
             keyPassword RELEASE_KEY_PASSWORD
         }
+
+        if (ownStoreFile) {
+            [debug, release].each {
+                it.storeFile = file(ownStoreFile)
+                it.storePassword = 'android'
+                it.keyAlias = 'androiddebugkey'
+                it.keyPassword = 'android'
+            }
+        }
     }
 
     packaging {
@@ -71,7 +90,7 @@ android {
             debuggable true
             jniDebuggable true
             signingConfig signingConfigs.debug
-            applicationIdSuffix ".beta"
+            applicationIdSuffix ".dtomayly"
             minifyEnabled false
             shrinkResources false
             multiDexEnabled true
@@ -95,6 +114,7 @@ android {
             debuggable false
             jniDebuggable false
             signingConfig signingConfigs.release
+            applicationIdSuffix ".dtomayly"
             minifyEnabled true
             shrinkResources true
             multiDexEnabled true

@@ -1672,6 +1672,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                                     currentPlayingMessageObject.audioPositionMs = lastProgress;
                                     currentPlayingMessageObject.audioDurationMs = duration;
                                     currentPlayingMessageObject.bufferedProgress = bufferedValue;
+                                    if (value > 0 && !isSilent && currentPlayingMessageObject == playingMessageObject && SystemClock.elapsedRealtime() - lastSaveTime >= 1000 && VoiceProgressStore.isSupported(currentPlayingMessageObject)) {
+                                        lastSaveTime = SystemClock.elapsedRealtime();
+                                        VoiceProgressStore.save(currentPlayingMessageObject, value);
+                                    }
                                     if (value >= 0 && shouldSavePositionForCurrentAudio != null && SystemClock.elapsedRealtime() - lastSaveTime >= 1000) {
                                         final String saveFor = shouldSavePositionForCurrentAudio;
                                         lastSaveTime = SystemClock.elapsedRealtime();
@@ -2494,7 +2498,28 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         cleanupPlayer(notify, stopService, false, false);
     }
 
+    /** Keeps the position of the voice or round message that is about to be stopped or replaced by another one. */
+    private void saveVoiceProgress() {
+        if (playingMessageObject != null && (audioPlayer != null || videoPlayer != null) && !isSilent) {
+            VoiceProgressStore.save(playingMessageObject, playingMessageObject.audioProgress);
+        }
+    }
+
+    /** A voice or round message was played to its end: only now is it marked as listened. */
+    private void onVoiceListened(MessageObject messageObject) {
+        if (isSilent || !VoiceProgressStore.isSupported(messageObject)) {
+            return;
+        }
+        messageObject.audioProgress = 1f; // so that the cleanup doesn't save the last position again
+        VoiceProgressStore.clear(messageObject);
+        if (!messageObject.isOut() && messageObject.isContentUnread()) {
+            MessagesController.getInstance(messageObject.currentAccount).markMessageContentAsRead(messageObject);
+            messageObject.setContentIsRead();
+        }
+    }
+
     public void cleanupPlayer(boolean notify, boolean stopService, boolean byVoiceEnd, boolean transferPlayerToPhotoViewer) {
+        saveVoiceProgress();
         if (stopService && restoreMusicPlaylistState()) {
             return;
         }
@@ -2677,6 +2702,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             FileLog.e(e);
             return false;
         }
+        if (!isSilent) {
+            VoiceProgressStore.save(playingMessageObject, progress); // the progress timer doesn't save while paused
+        }
         NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(NotificationCenter.messagePlayingDidSeek, playingMessageObject.getId(), progress);
         return true;
     }
@@ -2711,6 +2739,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             return false;
         }
         if (duration != 0) {
+            if (!isSilent && duration > 1) {
+                VoiceProgressStore.save(playingMessageObject, (float) progressMs / duration);
+            }
             NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(NotificationCenter.messagePlayingDidSeek, playingMessageObject.getId(), Utilities.clamp01((float) progressMs / duration));
         }
         return true;
@@ -3475,6 +3506,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     playCount[0]++;
                 }
             } else {
+                onVoiceListened(playingMessageObject);
                 final boolean restored = restoreMusicPlaylistState();
                 if (!restored) {
                     cleanupPlayer(true, hasNoNextVoiceOrRoundVideoMessage(), true, false);
@@ -3711,6 +3743,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         if (messageObject == null) {
             return false;
         }
+        saveVoiceProgress();
         isSilent = silent;
         checkVolumeBarUI();
         if ((audioPlayer != null || videoPlayer != null) && isSamePlayingMessage(messageObject)) {
@@ -3722,7 +3755,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
             return true;
         }
-        if (!messageObject.isOut() && (messageObject.isContentUnread())) {
+        if (!messageObject.isOut() && messageObject.isContentUnread() && !VoiceProgressStore.isSupported(messageObject)) { // the others: onVoiceListened()
             MessagesController.getInstance(messageObject.currentAccount).markMessageContentAsRead(messageObject);
         }
         boolean saved = false;
@@ -3896,6 +3929,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     videoPlayer.setPlaybackSpeed(Math.round(currentPlaybackSpeed * 10f) / 10f);
                 }
 
+                if (VoiceProgressStore.isSupported(messageObject)) {
+                    messageObject.audioProgress = silent ? 0 : VoiceProgressStore.get(messageObject);
+                }
                 if (messageObject.forceSeekTo >= 0) {
                     messageObject.audioProgress = seekToProgressPending = messageObject.forceSeekTo;
                     messageObject.forceSeekTo = -1;
@@ -3916,6 +3952,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                         }
                         if (playbackState == ExoPlayer.STATE_ENDED || (playbackState == ExoPlayer.STATE_IDLE || playbackState == ExoPlayer.STATE_BUFFERING) && playWhenReady && messageObject.audioProgress >= 0.999f) {
                             messageObject.audioProgress = 1f;
+                            onVoiceListened(messageObject);
                             NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(NotificationCenter.messagePlayingProgressDidChanged, messageObject.getId(), 0);
                             final boolean restored = restoreMusicPlaylistState();
                             if (!restored) {
@@ -3984,14 +4021,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     isStreamingCurrentAudio = true;
                 }
                 if (messageObject.isVoice()) {
-                    String name = messageObject.getFileName();
-                    if (name != null && messageObject.getDuration() >= 5 * 60) {
-                        SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("media_saved_pos", Activity.MODE_PRIVATE);
-                        float pos = preferences.getFloat(name, -1);
-                        if (pos > 0 && pos < 0.99f) {
-                            messageObject.audioProgress = seekToProgressPending = pos;
-                        }
-                        shouldSavePositionForCurrentAudio = name;
+                    if (VoiceProgressStore.isSupported(messageObject)) {
+                        messageObject.audioProgress = seekToProgressPending = VoiceProgressStore.get(messageObject);
                     }
                     if (Math.abs(currentPlaybackSpeed - 1.0f) > 0.001f) {
                         audioPlayer.setPlaybackSpeed(Math.round(currentPlaybackSpeed * 10f) / 10f);

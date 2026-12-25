@@ -195,7 +195,7 @@ public class SeekBarWaveform {
             this.progress = 1f;
             return;
         }
-        this.progress = isUnread ? 1f : progress;
+        this.progress = isUnread && progress <= 0 ? 1f : progress; // partly listened: still unread, but has a position
         int currentThumbX = isUnread ? width : thumbX;
         if (animated && currentThumbX != 0 && progress == 0) {
             clearProgress = 0f;

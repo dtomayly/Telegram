@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">Telegram</string>
-    <string name="AppNameBeta">Telegram Beta</string>
+    <string name="AppName">Telegram Pro</string>
+    <string name="AppNameBeta">Telegram Pro</string>
     <string name="LanguageName">English</string>
     <string name="English">English</string>
     <string name="LanguageNameInEnglish">English</string>
@@ -2467,6 +2467,12 @@
     <string name="SetColor">Set a color</string>
     <string name="MessagesSettings">Messages</string>
     <string name="SendByEnter">Send by Enter</string>
+    <string name="ShowBottomBar">Bottom Bar</string>
+    <string name="ShowBottomBarInfo">When off, accounts are in the header and Settings is in the menu</string>
+    <string name="ShowComposeButtons">New Message and Story Buttons</string>
+    <string name="ShowComposeButtonsInfo">Floating buttons over the chat list</string>
+    <string name="FolderSwipes">Swipe Between Folders</string>
+    <string name="FolderSwipesInfo">When off, swipes use the action from Chat list swipe gesture</string>
     <string name="Events">Events</string>
     <string name="ContactJoined">Contact joined Telegram</string>
     <string name="PinnedMessages">Pinned Messages</string>
@@ -5338,6 +5344,10 @@
     <string name="AddToGroupOrChannel">Add to Group or Channel</string>
     <string name="BotAddToGroupOrChannelInfo">This bot is able to manage a group or channel.</string>
     <string name="Dismiss">Dismiss</string>
+    <string name="NewVersionAvailable">New version is available</string>
+    <string name="NewVersionInfo">Version %1$s • %2$s</string>
+    <string name="NewVersionDownload">Download</string>
+    <string name="NewVersionChannel">App updates</string>
     <string name="DismissRequest">Dismiss request</string>
     <string name="RequestedToJoinAt">requested to join %1$s</string>
     <string name="AddedBy">added by %1$s %2$s</string>
