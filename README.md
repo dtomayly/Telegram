@@ -1,7 +1,72 @@
-## Telegram messenger for Android
+# Telegram Pro
 
-[Telegram](https://telegram.org) is a messaging app with a focus on speed and security. It’s superfast, simple and free.
-This repo contains the official source code for [Telegram App for Android](https://play.google.com/store/apps/details?id=org.telegram.messenger).
+An **unofficial** Telegram client for Android: a fork of [Telegram for Android](https://github.com/DrKLO/Telegram) with a simpler main screen and no ads. It is not made or endorsed by Telegram.
+
+**[Download the latest version](https://github.com/dtomayly/Telegram/releases/latest)** (arm64, Android 6 or newer). It installs next to the official app, as `org.telegram.messenger.dtomayly`.
+
+## What is different
+
+**Main screen.** Three switches in Settings → Chat Settings → Other Settings:
+
+| Switch | On | Off | Default |
+|---|---|---|---|
+| Bottom Bar | The usual bar with Chats, Contacts, Settings and Profile | No bar: Settings is first in the ⋮ menu, and the account icon is in the header | Off |
+| New Message and Story Buttons | Floating buttons over the chat list | No buttons | Off |
+| Swipe Between Folders | A swipe over the chat list goes to the next or previous folder | A swipe on a chat does the action chosen in "Chat list swipe gesture" | On |
+
+The account icon appears when more than one account is logged in. Tap it to open your profile, swipe it to switch accounts, hold it to see all of them.
+
+**Chats**
+- Voice and round video messages remember where you stopped, in every chat, and count as listened to only when played to the end.
+- No sponsored messages and no promoted chats.
+- Animated profile pictures are shown for everyone, not only for Premium users.
+
+**Updates.** When opened, the app looks for a newer [release](https://github.com/dtomayly/Telegram/releases) here, at most every 6 hours, and offers it in a notification.
+
+## Building
+
+### On GitHub
+
+[`build-apk.yml`](.github/workflows/build-apk.yml) builds the APK and publishes it as a release when `APP_VERSION_CODE` or `APP_VERSION_NAME` changes in [`gradle.properties`](gradle.properties). It can also be started by hand in the Actions tab. For an update to be offered in the app, `APP_VERSION_CODE` has to grow.
+
+It needs these secrets in Settings → Secrets and variables → Actions:
+
+| Secret | Value |
+|---|---|
+| `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` | From [my.telegram.org](https://my.telegram.org) |
+| `SIGNING_KEYSTORE_BASE64` | An Android debug keystore (`~/.android/debug.keystore`) in Base64 |
+
+Keep a copy of the keystore: Android installs an update only if it is signed with the same key.
+
+### On your computer
+
+You need JDK 17, Android SDK 36, NDK 27.2.12479018 and CMake 3.22.1.
+
+1. Clone the repo with its submodules:
+   ```bash
+   git clone --recursive --shallow-submodules https://github.com/dtomayly/Telegram.git
+   ```
+2. Create `local.properties` in its folder (git ignores this file):
+   ```properties
+   sdk.dir=/path/to/Android/Sdk
+   TELEGRAM_API_ID=12345
+   TELEGRAM_API_HASH=your_api_hash
+   SIGNING_STORE_FILE=/path/to/.android/debug.keystore
+   ```
+   Without `SIGNING_STORE_FILE` the APK is signed with the sample key of this repo, which is public.
+3. Build the arm64 APK:
+   ```bash
+   ./gradlew -I .github/ci.init.gradle -Pandroid.injected.build.abi=arm64-v8a -Pandroid.injected.testOnly=false :TMessagesProj_App:assembleAfatDebug
+   ```
+   It is written to `TMessagesProj_App/build/intermediates/apk/afat/debug/app.apk`.
+
+## License
+
+GNU GPL v2, as the original: see [LICENSE](LICENSE).
+
+---
+
+The rest of this file is the guide of the original project.
 
 ## Creating your Telegram Application
 
