@@ -308,6 +308,8 @@ public class SharedConfig {
     public static boolean showComposeButtons = false;
     /** With folders, a swipe over the chat list goes to the next or the previous one, whatever action is chosen for chats. */
     public static boolean folderSwipes = true;
+    /** Holding a chat's picture opens its preview with a menu. Without it, holding the picture marks the chat as read. */
+    public static boolean chatPreview = false;
     public static boolean compactMode = false;
     public static boolean noiseSupression;
     public static boolean debugWebView;
@@ -637,6 +639,7 @@ public class SharedConfig {
             showBottomBar = preferences.getBoolean("showBottomBar", false);
             showComposeButtons = preferences.getBoolean("showComposeButtons", false);
             folderSwipes = preferences.getBoolean("folderSwipes", true);
+            chatPreview = preferences.getBoolean("chatPreview", false);
             // compact mode is still in development: private beta only
             compactMode = preferences.getBoolean("compactMode", false);
             forceDisableTabletMode = preferences.getBoolean("forceDisableTabletMode", false);
@@ -1399,6 +1402,11 @@ public class SharedConfig {
     public static void toggleShowComposeButtons() {
         showComposeButtons = !showComposeButtons;
         MessagesController.getGlobalMainSettings().edit().putBoolean("showComposeButtons", showComposeButtons).apply();
+    }
+
+    public static void toggleChatPreview() {
+        chatPreview = !chatPreview;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("chatPreview", chatPreview).apply();
     }
 
     public static void setFolderSwipes(boolean value) {

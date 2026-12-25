@@ -1924,6 +1924,15 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
         try {
             cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
         } catch (Exception ignored) {}
+        if (!SharedConfig.chatPreview) {
+            final TLRPC.TL_forumTopic heldTopic = cell.forumTopic;
+            if (heldTopic != null) {
+                getMessagesController().markMentionsAsRead(-chatId, heldTopic.id);
+                getMessagesController().markDialogAsRead(-chatId, heldTopic.top_message, 0, heldTopic.topMessage != null ? heldTopic.topMessage.date : 0, false, heldTopic.id, 0, true, 0);
+                getMessagesStorage().updateRepliesMaxReadId(chatId, heldTopic.id, heldTopic.top_message, 0, true);
+            }
+            return true;
+        }
         final ActionBarPopupWindow.ActionBarPopupWindowLayout[] previewMenu = new ActionBarPopupWindow.ActionBarPopupWindowLayout[1];
         int flags = ActionBarPopupWindow.ActionBarPopupWindowLayout.FLAG_USE_SWIPEBACK;
         previewMenu[0] = new ActionBarPopupWindow.ActionBarPopupWindowLayout(getParentActivity(), R.drawable.popup_fixed_alert, getResourceProvider(), flags);

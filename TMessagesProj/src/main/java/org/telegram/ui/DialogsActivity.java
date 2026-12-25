@@ -8316,7 +8316,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             return false;
         }
 
-        if (!actionBar.isActionModeShowed() && !AndroidUtilities.isTablet() && !onlySelect && view instanceof DialogCell && !getMessagesController().isForum(((DialogCell) view).getDialogId()) && !rightSlidingDialogContainer.hasFragment()) {
+        if (!actionBar.isActionModeShowed() && !onlySelect && view instanceof DialogCell && (!SharedConfig.chatPreview || !AndroidUtilities.isTablet() && !getMessagesController().isForum(((DialogCell) view).getDialogId())) && !rightSlidingDialogContainer.hasFragment()) {
             DialogCell cell = (DialogCell) view;
             if (cell.isPointInsideAvatar(x, y)) {
                 return showChatPreview(cell);
@@ -8485,6 +8485,22 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         return null;
     }
 
+    /** Holding a chat's picture while the preview is off. A chat without unread messages stays as it is. */
+    private boolean markAsReadOnHold(DialogCell cell) {
+        if (onlySelect || actionBar.isActionModeShowed()) {
+            return false;
+        }
+        final long dialogId = cell.getDialogId();
+        final TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(dialogId);
+        if (dialog == null) {
+            return false;
+        }
+        if (cell.getHasUnread() || dialog.unread_count != 0 || dialog.unread_mentions_count != 0 || getMessagesController().isDialogUnreadForList(dialog)) {
+            markAsRead(dialogId);
+        }
+        return true;
+    }
+
     public boolean showChatPreview(DialogCell cell) {
         final boolean isCommunityCell = cell.isDialogCommunity();
         if (isCommunityCell) {
@@ -8498,6 +8514,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             return false;
         }
         long dialogId = cell.getDialogId();
+        if (!SharedConfig.chatPreview) {
+            return markAsReadOnHold(cell);
+        }
         Bundle args = new Bundle();
         int message_id = cell.getMessageId();
         if (DialogObject.isEncryptedDialog(dialogId)) {

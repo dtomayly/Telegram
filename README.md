@@ -6,13 +6,14 @@ An **unofficial** Telegram client for Android: a fork of [Telegram for Android](
 
 ## What is different
 
-**Main screen.** Three switches in Settings → Chat Settings → Other Settings:
+**Main screen.** Four switches in Settings → Chat Settings → Other Settings:
 
 | Switch | On | Off | Default |
 |---|---|---|---|
 | Bottom Bar | The usual bar with Chats, Contacts, Settings and Profile | No bar: Settings is first in the ⋮ menu, and the account icon is in the header | Off |
 | New Message and Story Buttons | Floating buttons over the chat list | No buttons | Off |
 | Swipe Between Folders | A swipe over the chat list goes to the next or previous folder | A swipe on a chat does the action chosen in "Chat list swipe gesture" | On |
+| Chat Preview on Hold | Holding a chat's picture opens a small preview with a menu | Holding a chat's picture marks all its messages as read | Off |
 
 The account icon appears when more than one account is logged in. Tap it to open your profile, swipe it to switch accounts, hold it to see all of them.
 

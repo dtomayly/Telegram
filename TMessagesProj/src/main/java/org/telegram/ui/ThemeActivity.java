@@ -170,6 +170,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
     private int bottomBarRow;
     private int composeButtonsRow;
     private int folderSwipesRow;
+    private int chatPreviewRow;
     private int saveToGalleryOption1Row;
     private int saveToGalleryOption2Row;
     private int saveToGallerySectionRow;
@@ -704,6 +705,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         bottomBarRow = -1;
         composeButtonsRow = -1;
         folderSwipesRow = -1;
+        chatPreviewRow = -1;
         saveToGalleryOption1Row = -1;
         saveToGalleryOption2Row = -1;
         saveToGallerySectionRow = -1;
@@ -816,6 +818,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
             bottomBarRow = rowCount++;
             composeButtonsRow = rowCount++;
             folderSwipesRow = rowCount++;
+            chatPreviewRow = rowCount++;
             directShareRow = rowCount++;
             TL_account.contentSettings contentSettings = getMessagesController().getContentSettings();
             if (contentSettings != null && contentSettings.sensitive_can_change) {
@@ -1465,6 +1468,11 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                     ((TextCheckCell) view).setChecked(SharedConfig.folderSwipes);
                 }
                 listAdapter.notifyItemChanged(swipeGestureRow);
+            } else if (position == chatPreviewRow) {
+                SharedConfig.toggleChatPreview();
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(SharedConfig.chatPreview);
+                }
             } else if (position == directShareRow) {
                 SharedConfig.toggleDirectShare();
                 if (view instanceof TextCheckCell) {
@@ -2787,6 +2795,8 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                         textCheckCell.setTextAndValueAndCheck(getString(R.string.ShowComposeButtons), getString(R.string.ShowComposeButtonsInfo), SharedConfig.showComposeButtons, true, true);
                     } else if (position == folderSwipesRow) {
                         textCheckCell.setTextAndValueAndCheck(getString(R.string.FolderSwipes), getString(R.string.FolderSwipesInfo), SharedConfig.folderSwipes, true, true);
+                    } else if (position == chatPreviewRow) {
+                        textCheckCell.setTextAndValueAndCheck(getString(R.string.ChatPreviewOnHold), getString(R.string.ChatPreviewOnHoldInfo), SharedConfig.chatPreview, true, true);
                     } else if (position == directShareRow) {
                         textCheckCell.setTextAndValueAndCheck(getString("DirectShare", R.string.DirectShare), getString("DirectShareInfo", R.string.DirectShareInfo), SharedConfig.directShare, false, true);
                     } else if (position == sensitiveContentRow) {
@@ -2931,7 +2941,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
             } else if (position == automaticBrightnessRow) {
                 return TYPE_BRIGHTNESS;
             } else if (position == scheduleLocationRow || position == sendByEnterRow ||
-                    position == bottomBarRow || position == composeButtonsRow || position == folderSwipesRow ||
+                    position == bottomBarRow || position == composeButtonsRow || position == folderSwipesRow || position == chatPreviewRow ||
                     position == raiseToSpeakRow || position == raiseToListenRow || position == pauseOnRecordRow ||
                     position == directShareRow || position == pauseOnMediaRow || position == nextMediaTapRow || position == sensitiveContentRow) {
                 return TYPE_TEXT_CHECK;

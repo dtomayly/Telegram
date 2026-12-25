@@ -2473,6 +2473,8 @@
     <string name="ShowComposeButtonsInfo">Floating buttons over the chat list</string>
     <string name="FolderSwipes">Swipe Between Folders</string>
     <string name="FolderSwipesInfo">When off, swipes use the action from Chat list swipe gesture</string>
+    <string name="ChatPreviewOnHold">Chat Preview on Hold</string>
+    <string name="ChatPreviewOnHoldInfo">When off, holding a chat\'s picture marks it as read</string>
     <string name="Events">Events</string>
     <string name="ContactJoined">Contact joined Telegram</string>
     <string name="PinnedMessages">Pinned Messages</string>
