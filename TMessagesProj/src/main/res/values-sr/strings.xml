@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Доња трака</string>
+    <string name="ShowBottomBarInfo">Када је искључено, налози су у заглављу, а Подешавања у менију</string>
+    <string name="ShowComposeButtons">Дугмад за нову поруку и причу</string>
+    <string name="ShowComposeButtonsInfo">Плутајућа дугмад изнад листе ћаскања</string>
+    <string name="FolderSwipes">Превлачење између фасцикли</string>
+    <string name="FolderSwipesInfo">Када је искључено, превлачење извршава радњу изабрану за листу ћаскања</string>
+    <string name="ChatPreviewOnHold">Преглед ћаскања при држању</string>
+    <string name="ChatPreviewOnHoldInfo">Када је искључено, држање слике ћаскања означава га као прочитано</string>
+    <string name="NewVersionAvailable">Доступна је нова верзија</string>
+    <string name="NewVersionInfo">Верзија %1$s • %2$s</string>
+    <string name="NewVersionDownload">Преузми</string>
+    <string name="NewVersionChannel">Ажурирања апликације</string>
+</resources>

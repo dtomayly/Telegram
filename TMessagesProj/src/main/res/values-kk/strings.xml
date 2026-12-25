@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Төменгі панель</string>
+    <string name="ShowBottomBarInfo">Өшірулі болса, аккаунттар жоғарғы жолақта, ал баптаулар мәзірде болады</string>
+    <string name="ShowComposeButtons">Жаңа хабар және стори түймелері</string>
+    <string name="ShowComposeButtonsInfo">Чаттар тізімінің үстіндегі қалқымалы түймелер</string>
+    <string name="FolderSwipes">Қалталар арасында сырғыту</string>
+    <string name="FolderSwipesInfo">Өшірулі болса, сырғыту чаттар тізімі үшін таңдалған әрекетті орындайды</string>
+    <string name="ChatPreviewOnHold">Басып тұрғанда чатты алдын ала қарау</string>
+    <string name="ChatPreviewOnHoldInfo">Өшірулі болса, чат суретін басып тұру оны оқылған деп белгілейді</string>
+    <string name="NewVersionAvailable">Жаңа нұсқа қолжетімді</string>
+    <string name="NewVersionInfo">Нұсқа %1$s • %2$s</string>
+    <string name="NewVersionDownload">Жүктеп алу</string>
+    <string name="NewVersionChannel">Қолданба жаңартулары</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Dolny pasek</string>
+    <string name="ShowBottomBarInfo">Gdy wyłączone, konta są w nagłówku, a Ustawienia w menu</string>
+    <string name="ShowComposeButtons">Przyciski nowej wiadomości i relacji</string>
+    <string name="ShowComposeButtonsInfo">Pływające przyciski nad listą czatów</string>
+    <string name="FolderSwipes">Przesuwanie między folderami</string>
+    <string name="FolderSwipesInfo">Gdy wyłączone, przesunięcie wykonuje działanie wybrane dla listy czatów</string>
+    <string name="ChatPreviewOnHold">Podgląd czatu po przytrzymaniu</string>
+    <string name="ChatPreviewOnHoldInfo">Gdy wyłączone, przytrzymanie zdjęcia czatu oznacza go jako przeczytany</string>
+    <string name="NewVersionAvailable">Dostępna jest nowa wersja</string>
+    <string name="NewVersionInfo">Wersja %1$s • %2$s</string>
+    <string name="NewVersionDownload">Pobierz</string>
+    <string name="NewVersionChannel">Aktualizacje aplikacji</string>
+</resources>

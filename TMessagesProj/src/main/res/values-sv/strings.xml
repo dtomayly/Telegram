@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Nedre fält</string>
+    <string name="ShowBottomBarInfo">När av finns kontona i sidhuvudet och Inställningar i menyn</string>
+    <string name="ShowComposeButtons">Knappar för nytt meddelande och händelse</string>
+    <string name="ShowComposeButtonsInfo">Flytande knappar över chattlistan</string>
+    <string name="FolderSwipes">Svep mellan mappar</string>
+    <string name="FolderSwipesInfo">När av utför svepning åtgärden som valts för chattlistan</string>
+    <string name="ChatPreviewOnHold">Förhandsvisa chatt vid långtryck</string>
+    <string name="ChatPreviewOnHoldInfo">När av markeras chatten som läst när du håller på dess bild</string>
+    <string name="NewVersionAvailable">En ny version är tillgänglig</string>
+    <string name="NewVersionInfo">Version %1$s • %2$s</string>
+    <string name="NewVersionDownload">Ladda ner</string>
+    <string name="NewVersionChannel">Appuppdateringar</string>
+</resources>

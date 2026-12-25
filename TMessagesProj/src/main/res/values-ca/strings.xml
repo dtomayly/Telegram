@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Barra inferior</string>
+    <string name="ShowBottomBarInfo">Si està desactivada, els comptes són a la capçalera i la Configuració al menú</string>
+    <string name="ShowComposeButtons">Botons de missatge nou i història</string>
+    <string name="ShowComposeButtonsInfo">Botons flotants sobre la llista de xats</string>
+    <string name="FolderSwipes">Llisca entre carpetes</string>
+    <string name="FolderSwipesInfo">Si està desactivat, en lliscar s\'usa l\'acció triada per a la llista de xats</string>
+    <string name="ChatPreviewOnHold">Previsualització del xat en mantenir premut</string>
+    <string name="ChatPreviewOnHoldInfo">Si està desactivada, mantenir premuda la foto d\'un xat el marca com a llegit</string>
+    <string name="NewVersionAvailable">Hi ha una versió nova</string>
+    <string name="NewVersionInfo">Versió %1$s • %2$s</string>
+    <string name="NewVersionDownload">Baixa</string>
+    <string name="NewVersionChannel">Actualitzacions de l\'aplicació</string>
+</resources>

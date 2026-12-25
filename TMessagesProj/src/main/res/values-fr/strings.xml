@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Barre inférieure</string>
+    <string name="ShowBottomBarInfo">Si désactivé, les comptes sont dans l\'en-tête et les Paramètres dans le menu</string>
+    <string name="ShowComposeButtons">Boutons nouveau message et story</string>
+    <string name="ShowComposeButtonsInfo">Boutons flottants sur la liste des échanges</string>
+    <string name="FolderSwipes">Glisser entre les dossiers</string>
+    <string name="FolderSwipesInfo">Si désactivé, le glissement effectue l\'action choisie pour la liste des échanges</string>
+    <string name="ChatPreviewOnHold">Aperçu de l\'échange par appui long</string>
+    <string name="ChatPreviewOnHoldInfo">Si désactivé, un appui long sur la photo d\'un échange le marque comme lu</string>
+    <string name="NewVersionAvailable">Nouvelle version disponible</string>
+    <string name="NewVersionInfo">Version %1$s • %2$s</string>
+    <string name="NewVersionDownload">Télécharger</string>
+    <string name="NewVersionChannel">Mises à jour de l\'application</string>
+</resources>

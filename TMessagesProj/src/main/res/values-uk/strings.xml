@@ -2,6 +2,18 @@
 <resources>
     <string name="AppName">Telegram</string>
     <string name="AppNameBeta">Telegram Beta</string>
+    <string name="ShowBottomBar">Нижня панель</string>
+    <string name="ShowBottomBarInfo">Якщо вимкнено, акаунти розташовані в шапці, а налаштування — в меню</string>
+    <string name="ShowComposeButtons">Кнопки нового повідомлення та історії</string>
+    <string name="ShowComposeButtonsInfo">Плаваючі кнопки над списком чатів</string>
+    <string name="FolderSwipes">Перемикання папок змахуванням</string>
+    <string name="FolderSwipesInfo">Якщо вимкнено, змахування виконує дію з «Дія при змахуванні в списку»</string>
+    <string name="ChatPreviewOnHold">Перегляд чату при утриманні</string>
+    <string name="ChatPreviewOnHoldInfo">Якщо вимкнено, утримання фото чату позначає його як прочитаний</string>
+    <string name="NewVersionAvailable">Доступна нова версія</string>
+    <string name="NewVersionInfo">Версія %1$s • %2$s</string>
+    <string name="NewVersionDownload">Завантажити</string>
+    <string name="NewVersionChannel">Оновлення застосунку</string>
     <string name="LanguageName">Українська</string>
     <string name="English">Англійська</string>
     <string name="LanguageNameInEnglish">Ukrainian</string>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Alt Çubuk</string>
+    <string name="ShowBottomBarInfo">Kapalıyken hesaplar başlıkta, Ayarlar menüde yer alır</string>
+    <string name="ShowComposeButtons">Yeni Mesaj ve Hikâye Düğmeleri</string>
+    <string name="ShowComposeButtonsInfo">Sohbet listesinin üzerindeki kayan düğmeler</string>
+    <string name="FolderSwipes">Klasörler Arasında Kaydırma</string>
+    <string name="FolderSwipesInfo">Kapalıyken kaydırma, sohbet listesi için seçilen eylemi yapar</string>
+    <string name="ChatPreviewOnHold">Basılı Tutunca Sohbet Ön İzlemesi</string>
+    <string name="ChatPreviewOnHoldInfo">Kapalıyken sohbet fotoğrafını basılı tutmak sohbeti okundu olarak işaretler</string>
+    <string name="NewVersionAvailable">Yeni sürüm mevcut</string>
+    <string name="NewVersionInfo">Sürüm %1$s • %2$s</string>
+    <string name="NewVersionDownload">İndir</string>
+    <string name="NewVersionChannel">Uygulama güncellemeleri</string>
+</resources>

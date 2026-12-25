@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Bar Bawah</string>
+    <string name="ShowBottomBarInfo">Jika dimatikan, akaun berada di pengepala dan Tetapan berada dalam menu</string>
+    <string name="ShowComposeButtons">Butang Mesej Baharu dan Cerita</string>
+    <string name="ShowComposeButtonsInfo">Butang terapung di atas senarai sembang</string>
+    <string name="FolderSwipes">Leret Antara Folder</string>
+    <string name="FolderSwipesInfo">Jika dimatikan, leretan melakukan tindakan yang dipilih untuk senarai sembang</string>
+    <string name="ChatPreviewOnHold">Pratonton Sembang Apabila Ditahan</string>
+    <string name="ChatPreviewOnHoldInfo">Jika dimatikan, menahan gambar sembang akan menandainya sebagai dibaca</string>
+    <string name="NewVersionAvailable">Versi baharu tersedia</string>
+    <string name="NewVersionInfo">Versi %1$s • %2$s</string>
+    <string name="NewVersionDownload">Muat turun</string>
+    <string name="NewVersionChannel">Kemas kini aplikasi</string>
+</resources>

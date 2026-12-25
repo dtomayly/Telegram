@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Spodní lišta</string>
+    <string name="ShowBottomBarInfo">Když je vypnuto, účty jsou v záhlaví a Nastavení v nabídce</string>
+    <string name="ShowComposeButtons">Tlačítka nové zprávy a příběhu</string>
+    <string name="ShowComposeButtonsInfo">Plovoucí tlačítka nad seznamem chatů</string>
+    <string name="FolderSwipes">Přejíždění mezi složkami</string>
+    <string name="FolderSwipesInfo">Když je vypnuto, přejetí provede akci zvolenou pro seznam chatů</string>
+    <string name="ChatPreviewOnHold">Náhled chatu při podržení</string>
+    <string name="ChatPreviewOnHoldInfo">Když je vypnuto, podržení fotky chatu ho označí jako přečtený</string>
+    <string name="NewVersionAvailable">Je k dispozici nová verze</string>
+    <string name="NewVersionInfo">Verze %1$s • %2$s</string>
+    <string name="NewVersionDownload">Stáhnout</string>
+    <string name="NewVersionChannel">Aktualizace aplikace</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Bunnlinje</string>
+    <string name="ShowBottomBarInfo">Når av er kontoene i toppfeltet og Innstillinger i menyen</string>
+    <string name="ShowComposeButtons">Knapper for ny melding og historie</string>
+    <string name="ShowComposeButtonsInfo">Flytende knapper over chatlisten</string>
+    <string name="FolderSwipes">Sveip mellom mapper</string>
+    <string name="FolderSwipesInfo">Når av utfører sveip handlingen som er valgt for chatlisten</string>
+    <string name="ChatPreviewOnHold">Forhåndsvisning av chat ved langt trykk</string>
+    <string name="ChatPreviewOnHoldInfo">Når av markeres chatten som lest når du holder på bildet</string>
+    <string name="NewVersionAvailable">Ny versjon er tilgjengelig</string>
+    <string name="NewVersionInfo">Versjon %1$s • %2$s</string>
+    <string name="NewVersionDownload">Last ned</string>
+    <string name="NewVersionChannel">Appoppdateringer</string>
+</resources>

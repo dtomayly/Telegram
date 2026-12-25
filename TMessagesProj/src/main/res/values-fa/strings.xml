@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">نوار پایین</string>
+    <string name="ShowBottomBarInfo">در صورت خاموش بودن، حساب‌ها در سربرگ و تنظیمات در منو قرار دارند</string>
+    <string name="ShowComposeButtons">دکمه‌های پیام جدید و استوری</string>
+    <string name="ShowComposeButtonsInfo">دکمه‌های شناور روی فهرست گفتگوها</string>
+    <string name="FolderSwipes">کشیدن بین پوشه‌ها</string>
+    <string name="FolderSwipesInfo">در صورت خاموش بودن، کشیدن کار انتخاب‌شده برای فهرست گفتگوها را انجام می‌دهد</string>
+    <string name="ChatPreviewOnHold">پیش‌نمایش گفتگو با نگه داشتن</string>
+    <string name="ChatPreviewOnHoldInfo">در صورت خاموش بودن، نگه داشتن عکس گفتگو آن را خوانده‌شده می‌کند</string>
+    <string name="NewVersionAvailable">نسخهٔ جدید در دسترس است</string>
+    <string name="NewVersionInfo">نسخهٔ %1$s • %2$s</string>
+    <string name="NewVersionDownload">دانلود</string>
+    <string name="NewVersionChannel">به‌روزرسانی‌های برنامه</string>
+</resources>

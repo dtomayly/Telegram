@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Donja traka</string>
+    <string name="ShowBottomBarInfo">Kad je isključeno, računi su u zaglavlju, a Postavke u izborniku</string>
+    <string name="ShowComposeButtons">Gumbi za novu poruku i priču</string>
+    <string name="ShowComposeButtonsInfo">Plutajući gumbi iznad popisa razgovora</string>
+    <string name="FolderSwipes">Povlačenje između mapa</string>
+    <string name="FolderSwipesInfo">Kad je isključeno, povlačenje izvodi radnju odabranu za popis razgovora</string>
+    <string name="ChatPreviewOnHold">Pregled razgovora pri držanju</string>
+    <string name="ChatPreviewOnHoldInfo">Kad je isključeno, držanje slike razgovora označava ga kao pročitan</string>
+    <string name="NewVersionAvailable">Dostupna je nova verzija</string>
+    <string name="NewVersionInfo">Verzija %1$s • %2$s</string>
+    <string name="NewVersionDownload">Preuzmi</string>
+    <string name="NewVersionChannel">Ažuriranja aplikacije</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Pastki panel</string>
+    <string name="ShowBottomBarInfo">O‘chirilganda hisoblar sarlavhada, Sozlamalar esa menyuda bo‘ladi</string>
+    <string name="ShowComposeButtons">Yangi xabar va hikoya tugmalari</string>
+    <string name="ShowComposeButtonsInfo">Chatlar ro‘yxati ustidagi suzuvchi tugmalar</string>
+    <string name="FolderSwipes">Jildlar orasida surish</string>
+    <string name="FolderSwipesInfo">O‘chirilganda surish chatlar ro‘yxati uchun tanlangan amalni bajaradi</string>
+    <string name="ChatPreviewOnHold">Bosib turganda chatni oldindan ko‘rish</string>
+    <string name="ChatPreviewOnHoldInfo">O‘chirilganda chat rasmini bosib turish uni o‘qilgan deb belgilaydi</string>
+    <string name="NewVersionAvailable">Yangi versiya mavjud</string>
+    <string name="NewVersionInfo">Versiya %1$s • %2$s</string>
+    <string name="NewVersionDownload">Yuklab olish</string>
+    <string name="NewVersionChannel">Ilova yangilanishlari</string>
+</resources>

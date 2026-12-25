@@ -2,6 +2,18 @@
 <resources>
     <string name="AppName">텔레그램</string>
     <string name="AppNameBeta">텔레그램</string>
+    <string name="ShowBottomBar">하단 바</string>
+    <string name="ShowBottomBarInfo">끄면 계정은 상단에, 설정은 메뉴에 표시됩니다</string>
+    <string name="ShowComposeButtons">새 메시지 및 스토리 버튼</string>
+    <string name="ShowComposeButtonsInfo">대화 목록 위에 떠 있는 버튼</string>
+    <string name="FolderSwipes">쓸어넘겨 폴더 이동</string>
+    <string name="FolderSwipesInfo">끄면 \'대화 목록 쓸어넘기기 제스처\'에서 선택한 동작이 실행됩니다</string>
+    <string name="ChatPreviewOnHold">길게 눌러 대화 미리보기</string>
+    <string name="ChatPreviewOnHoldInfo">끄면 대화 사진을 길게 눌러 읽음으로 표시합니다</string>
+    <string name="NewVersionAvailable">새 버전이 있습니다</string>
+    <string name="NewVersionInfo">버전 %1$s • %2$s</string>
+    <string name="NewVersionDownload">다운로드</string>
+    <string name="NewVersionChannel">앱 업데이트</string>
     <string name="LanguageName">한국어</string>
     <string name="English">영어</string>
     <string name="LanguageNameInEnglish">한국어</string>

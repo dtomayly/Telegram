@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Barra inferior</string>
+    <string name="ShowBottomBarInfo">Quando desativada, as contas ficam no cabeçalho e as Configurações no menu</string>
+    <string name="ShowComposeButtons">Botões de nova mensagem e story</string>
+    <string name="ShowComposeButtonsInfo">Botões flutuantes sobre a lista de chats</string>
+    <string name="FolderSwipes">Deslizar entre pastas</string>
+    <string name="FolderSwipesInfo">Quando desativado, deslizar usa a ação de \"Ação ao deslizar na lista de chats\"</string>
+    <string name="ChatPreviewOnHold">Prévia do chat ao segurar</string>
+    <string name="ChatPreviewOnHoldInfo">Quando desativada, segurar a foto de um chat o marca como lido</string>
+    <string name="NewVersionAvailable">Nova versão disponível</string>
+    <string name="NewVersionInfo">Versão %1$s • %2$s</string>
+    <string name="NewVersionDownload">Baixar</string>
+    <string name="NewVersionChannel">Atualizações do app</string>
+</resources>

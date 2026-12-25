@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Alapalkki</string>
+    <string name="ShowBottomBarInfo">Kun pois päältä, tilit ovat yläpalkissa ja Asetukset valikossa</string>
+    <string name="ShowComposeButtons">Uuden viestin ja tarinan painikkeet</string>
+    <string name="ShowComposeButtonsInfo">Kelluvat painikkeet keskustelulistan päällä</string>
+    <string name="FolderSwipes">Kansioiden vaihto pyyhkäisemällä</string>
+    <string name="FolderSwipesInfo">Kun pois päältä, pyyhkäisy tekee keskustelulistalle valitun toiminnon</string>
+    <string name="ChatPreviewOnHold">Keskustelun esikatselu painettaessa pitkään</string>
+    <string name="ChatPreviewOnHoldInfo">Kun pois päältä, keskustelun kuvan pitkä painallus merkitsee sen luetuksi</string>
+    <string name="NewVersionAvailable">Uusi versio saatavilla</string>
+    <string name="NewVersionInfo">Versio %1$s • %2$s</string>
+    <string name="NewVersionDownload">Lataa</string>
+    <string name="NewVersionChannel">Sovelluspäivitykset</string>
+</resources>

@@ -2,6 +2,18 @@
 <resources>
     <string name="AppName">تيليجرام</string>
     <string name="AppNameBeta">(Beta) تيليجرام</string>
+    <string name="ShowBottomBar">الشريط السفلي</string>
+    <string name="ShowBottomBarInfo">عند الإيقاف، تظهر الحسابات في الترويسة والإعدادات في القائمة</string>
+    <string name="ShowComposeButtons">زرّا الرسالة الجديدة والقصة</string>
+    <string name="ShowComposeButtonsInfo">أزرار عائمة فوق قائمة المحادثات</string>
+    <string name="FolderSwipes">السحب بين المجلدات</string>
+    <string name="FolderSwipesInfo">عند الإيقاف، ينفّذ السحب الإجراء المحدد في «إجراءات السحْب لقائمة المحادثات»</string>
+    <string name="ChatPreviewOnHold">معاينة المحادثة عند الضغط المطوّل</string>
+    <string name="ChatPreviewOnHoldInfo">عند الإيقاف، يؤدي الضغط المطوّل على صورة المحادثة إلى تعليمها كمقروءة</string>
+    <string name="NewVersionAvailable">يتوفر إصدار جديد</string>
+    <string name="NewVersionInfo">الإصدار %1$s • %2$s</string>
+    <string name="NewVersionDownload">تنزيل</string>
+    <string name="NewVersionChannel">تحديثات التطبيق</string>
     <string name="LanguageName">العربية</string>
     <string name="English">الإنجليزية</string>
     <string name="LanguageNameInEnglish">Arabic</string>

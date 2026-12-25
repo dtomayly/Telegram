@@ -2,6 +2,18 @@
 <resources>
     <string name="AppName">Telegram</string>
     <string name="AppNameBeta">Telegram Beta</string>
+    <string name="ShowBottomBar">Нижняя панель</string>
+    <string name="ShowBottomBarInfo">Если выключено, аккаунты находятся в шапке, а настройки — в меню</string>
+    <string name="ShowComposeButtons">Кнопки нового сообщения и истории</string>
+    <string name="ShowComposeButtonsInfo">Плавающие кнопки над списком чатов</string>
+    <string name="FolderSwipes">Переключение папок свайпом</string>
+    <string name="FolderSwipesInfo">Если выключено, свайп выполняет действие, выбранное для списка чатов</string>
+    <string name="ChatPreviewOnHold">Предпросмотр чата при удержании</string>
+    <string name="ChatPreviewOnHoldInfo">Если выключено, удержание фото чата отмечает его как прочитанный</string>
+    <string name="NewVersionAvailable">Доступна новая версия</string>
+    <string name="NewVersionInfo">Версия %1$s • %2$s</string>
+    <string name="NewVersionDownload">Скачать</string>
+    <string name="NewVersionChannel">Обновления приложения</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>

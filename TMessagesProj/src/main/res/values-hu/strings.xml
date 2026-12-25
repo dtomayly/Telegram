@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Alsó sáv</string>
+    <string name="ShowBottomBarInfo">Kikapcsolva a fiókok a fejlécben, a Beállítások a menüben vannak</string>
+    <string name="ShowComposeButtons">Új üzenet és történet gombok</string>
+    <string name="ShowComposeButtonsInfo">Lebegő gombok a csevegéslista felett</string>
+    <string name="FolderSwipes">Húzás a mappák között</string>
+    <string name="FolderSwipesInfo">Kikapcsolva a húzás a csevegéslistához választott műveletet végzi</string>
+    <string name="ChatPreviewOnHold">Csevegés előnézete nyomva tartáskor</string>
+    <string name="ChatPreviewOnHoldInfo">Kikapcsolva a csevegés képének nyomva tartása olvasottnak jelöli a csevegést</string>
+    <string name="NewVersionAvailable">Új verzió érhető el</string>
+    <string name="NewVersionInfo">Verzió: %1$s • %2$s</string>
+    <string name="NewVersionDownload">Letöltés</string>
+    <string name="NewVersionChannel">Alkalmazásfrissítések</string>
+</resources>

@@ -2,6 +2,18 @@
 <resources>
     <string name="AppName">Telegram</string>
     <string name="AppNameBeta">Telegram Beta</string>
+    <string name="ShowBottomBar">Untere Leiste</string>
+    <string name="ShowBottomBarInfo">Wenn aus, sind die Konten in der Kopfzeile und die Einstellungen im Menü</string>
+    <string name="ShowComposeButtons">Tasten für neue Nachricht und Story</string>
+    <string name="ShowComposeButtonsInfo">Schwebende Tasten über der Chatliste</string>
+    <string name="FolderSwipes">Zwischen Ordnern wischen</string>
+    <string name="FolderSwipesInfo">Wenn aus, gilt beim Wischen die Aktion aus „Wischgeste für Chatliste“</string>
+    <string name="ChatPreviewOnHold">Chat-Vorschau beim Halten</string>
+    <string name="ChatPreviewOnHoldInfo">Wenn aus, markiert das Halten des Chatbilds den Chat als gelesen</string>
+    <string name="NewVersionAvailable">Neue Version verfügbar</string>
+    <string name="NewVersionInfo">Version %1$s • %2$s</string>
+    <string name="NewVersionDownload">Herunterladen</string>
+    <string name="NewVersionChannel">App-Updates</string>
     <string name="LanguageName">Deutsch</string>
     <string name="English">Englisch</string>
     <string name="LanguageNameInEnglish">German</string>

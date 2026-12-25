@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Spodná lišta</string>
+    <string name="ShowBottomBarInfo">Keď je vypnuté, účty sú v hlavičke a Nastavenia v ponuke</string>
+    <string name="ShowComposeButtons">Tlačidlá novej správy a príbehu</string>
+    <string name="ShowComposeButtonsInfo">Plávajúce tlačidlá nad zoznamom četov</string>
+    <string name="FolderSwipes">Potiahnutie medzi priečinkami</string>
+    <string name="FolderSwipesInfo">Keď je vypnuté, potiahnutie vykoná akciu zvolenú pre zoznam četov</string>
+    <string name="ChatPreviewOnHold">Náhľad četu pri podržaní</string>
+    <string name="ChatPreviewOnHoldInfo">Keď je vypnuté, podržanie fotky četu ho označí ako prečítaný</string>
+    <string name="NewVersionAvailable">K dispozícii je nová verzia</string>
+    <string name="NewVersionInfo">Verzia %1$s • %2$s</string>
+    <string name="NewVersionDownload">Stiahnuť</string>
+    <string name="NewVersionChannel">Aktualizácie aplikácie</string>
+</resources>

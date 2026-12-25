@@ -2,6 +2,18 @@
 <resources>
     <string name="AppName">Telegram</string>
     <string name="AppNameBeta">Telegram-bèta</string>
+    <string name="ShowBottomBar">Onderste balk</string>
+    <string name="ShowBottomBarInfo">Indien uit, staan accounts in de kop en Instellingen in het menu</string>
+    <string name="ShowComposeButtons">Knoppen voor nieuw bericht en verhaal</string>
+    <string name="ShowComposeButtonsInfo">Zwevende knoppen boven de chatlijst</string>
+    <string name="FolderSwipes">Vegen tussen mappen</string>
+    <string name="FolderSwipesInfo">Indien uit, geldt bij vegen de actie van \"Effect van vegen over chats\"</string>
+    <string name="ChatPreviewOnHold">Chatvoorbeeld bij vasthouden</string>
+    <string name="ChatPreviewOnHoldInfo">Indien uit, markeert het vasthouden van een chatfoto de chat als gelezen</string>
+    <string name="NewVersionAvailable">Nieuwe versie beschikbaar</string>
+    <string name="NewVersionInfo">Versie %1$s • %2$s</string>
+    <string name="NewVersionDownload">Downloaden</string>
+    <string name="NewVersionChannel">App-updates</string>
     <string name="LanguageName">Nederlands</string>
     <string name="English">Engels</string>
     <string name="LanguageNameInEnglish">Dutch</string>

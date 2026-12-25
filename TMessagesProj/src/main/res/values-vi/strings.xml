@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Thanh dưới cùng</string>
+    <string name="ShowBottomBarInfo">Khi tắt, tài khoản nằm trên tiêu đề và Cài đặt nằm trong menu</string>
+    <string name="ShowComposeButtons">Nút tin nhắn mới và tin</string>
+    <string name="ShowComposeButtonsInfo">Các nút nổi trên danh sách trò chuyện</string>
+    <string name="FolderSwipes">Vuốt giữa các thư mục</string>
+    <string name="FolderSwipesInfo">Khi tắt, thao tác vuốt thực hiện hành động đã chọn cho danh sách trò chuyện</string>
+    <string name="ChatPreviewOnHold">Xem trước trò chuyện khi nhấn giữ</string>
+    <string name="ChatPreviewOnHoldInfo">Khi tắt, nhấn giữ ảnh cuộc trò chuyện sẽ đánh dấu là đã đọc</string>
+    <string name="NewVersionAvailable">Đã có phiên bản mới</string>
+    <string name="NewVersionInfo">Phiên bản %1$s • %2$s</string>
+    <string name="NewVersionDownload">Tải xuống</string>
+    <string name="NewVersionChannel">Cập nhật ứng dụng</string>
+</resources>

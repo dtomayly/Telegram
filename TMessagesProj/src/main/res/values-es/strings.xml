@@ -2,6 +2,18 @@
 <resources>
     <string name="AppName">Telegram</string>
     <string name="AppNameBeta">Telegram Beta</string>
+    <string name="ShowBottomBar">Barra inferior</string>
+    <string name="ShowBottomBarInfo">Si está desactivada, las cuentas están en el encabezado y Ajustes en el menú</string>
+    <string name="ShowComposeButtons">Botones de nuevo mensaje e historia</string>
+    <string name="ShowComposeButtonsInfo">Botones flotantes sobre la lista de chats</string>
+    <string name="FolderSwipes">Deslizar entre carpetas</string>
+    <string name="FolderSwipesInfo">Si está desactivado, al deslizar se usa la acción de «Gesto al deslizar en lista de chats»</string>
+    <string name="ChatPreviewOnHold">Vista previa del chat al mantener pulsado</string>
+    <string name="ChatPreviewOnHoldInfo">Si está desactivada, mantener pulsada la foto de un chat lo marca como leído</string>
+    <string name="NewVersionAvailable">Nueva versión disponible</string>
+    <string name="NewVersionInfo">Versión %1$s • %2$s</string>
+    <string name="NewVersionDownload">Descargar</string>
+    <string name="NewVersionChannel">Actualizaciones de la app</string>
     <string name="LanguageName">Español</string>
     <string name="English">Inglés</string>
     <string name="LanguageNameInEnglish">Spanish</string>

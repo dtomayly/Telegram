@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Bara de jos</string>
+    <string name="ShowBottomBarInfo">Când este dezactivată, conturile sunt în antet, iar Setările în meniu</string>
+    <string name="ShowComposeButtons">Butoane pentru mesaj nou și story</string>
+    <string name="ShowComposeButtonsInfo">Butoane flotante peste lista de conversații</string>
+    <string name="FolderSwipes">Glisare între dosare</string>
+    <string name="FolderSwipesInfo">Când este dezactivată, glisarea execută acțiunea aleasă pentru lista de conversații</string>
+    <string name="ChatPreviewOnHold">Previzualizarea conversației la apăsare lungă</string>
+    <string name="ChatPreviewOnHoldInfo">Când este dezactivată, apăsarea lungă pe poza conversației o marchează ca citită</string>
+    <string name="NewVersionAvailable">Este disponibilă o versiune nouă</string>
+    <string name="NewVersionInfo">Versiunea %1$s • %2$s</string>
+    <string name="NewVersionDownload">Descarcă</string>
+    <string name="NewVersionChannel">Actualizări ale aplicației</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">סרגל תחתון</string>
+    <string name="ShowBottomBarInfo">כשהאפשרות כבויה, החשבונות בכותרת וההגדרות בתפריט</string>
+    <string name="ShowComposeButtons">כפתורי הודעה חדשה וסטורי</string>
+    <string name="ShowComposeButtonsInfo">כפתורים צפים מעל רשימת הצ\'אטים</string>
+    <string name="FolderSwipes">החלקה בין תיקיות</string>
+    <string name="FolderSwipesInfo">כשהאפשרות כבויה, החלקה מבצעת את הפעולה שנבחרה לרשימת הצ\'אטים</string>
+    <string name="ChatPreviewOnHold">תצוגה מקדימה של צ\'אט בלחיצה ארוכה</string>
+    <string name="ChatPreviewOnHoldInfo">כשהאפשרות כבויה, לחיצה ארוכה על תמונת הצ\'אט מסמנת אותו כנקרא</string>
+    <string name="NewVersionAvailable">גרסה חדשה זמינה</string>
+    <string name="NewVersionInfo">גרסה %1$s • %2$s</string>
+    <string name="NewVersionDownload">הורדה</string>
+    <string name="NewVersionChannel">עדכוני אפליקציה</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Ніжняя панэль</string>
+    <string name="ShowBottomBarInfo">Калі выключана, уліковыя запісы ў загалоўку, а налады — у меню</string>
+    <string name="ShowComposeButtons">Кнопкі новага паведамлення і гісторыі</string>
+    <string name="ShowComposeButtonsInfo">Плаваючыя кнопкі над спісам чатаў</string>
+    <string name="FolderSwipes">Пераключэнне папак правядзеннем</string>
+    <string name="FolderSwipesInfo">Калі выключана, правядзенне выконвае дзеянне, выбранае для спіса чатаў</string>
+    <string name="ChatPreviewOnHold">Перадпрагляд чата пры ўтрыманні</string>
+    <string name="ChatPreviewOnHoldInfo">Калі выключана, утрыманне фота чата пазначае яго як прачытаны</string>
+    <string name="NewVersionAvailable">Даступна новая версія</string>
+    <string name="NewVersionInfo">Версія %1$s • %2$s</string>
+    <string name="NewVersionDownload">Спампаваць</string>
+    <string name="NewVersionChannel">Абнаўленні праграмы</string>
+</resources>

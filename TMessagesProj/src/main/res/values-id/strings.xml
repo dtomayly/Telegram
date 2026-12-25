@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ShowBottomBar">Bilah Bawah</string>
+    <string name="ShowBottomBarInfo">Jika nonaktif, akun ada di bagian atas dan Pengaturan ada di menu</string>
+    <string name="ShowComposeButtons">Tombol Pesan Baru dan Cerita</string>
+    <string name="ShowComposeButtonsInfo">Tombol mengambang di atas daftar obrolan</string>
+    <string name="FolderSwipes">Geser Antar Folder</string>
+    <string name="FolderSwipesInfo">Jika nonaktif, geseran menjalankan tindakan yang dipilih untuk daftar obrolan</string>
+    <string name="ChatPreviewOnHold">Pratinjau Obrolan Saat Ditahan</string>
+    <string name="ChatPreviewOnHoldInfo">Jika nonaktif, menahan foto obrolan akan menandainya telah dibaca</string>
+    <string name="NewVersionAvailable">Versi baru tersedia</string>
+    <string name="NewVersionInfo">Versi %1$s • %2$s</string>
+    <string name="NewVersionDownload">Unduh</string>
+    <string name="NewVersionChannel">Pembaruan aplikasi</string>
+</resources>
