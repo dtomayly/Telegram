@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Pregled razgovora pri držanju</string>
     <string name="ChatPreviewOnHoldInfo">Kad je isključeno, držanje slike razgovora označava ga kao pročitan</string>
     <string name="NewVersionAvailable">Dostupna je nova verzija</string>
-    <string name="NewVersionInfo">Verzija %1$s • %2$s</string>
-    <string name="NewVersionDownload">Preuzmi</string>
+    <string name="NewVersionTapToDownload">Dodirnite za preuzimanje %1$s</string>
     <string name="NewVersionChannel">Ažuriranja aplikacije</string>
     <string name="ReportBug">Prijavi grešku</string>
     <string name="CrashReportTitle">Aplikacija se prošli put srušila</string>

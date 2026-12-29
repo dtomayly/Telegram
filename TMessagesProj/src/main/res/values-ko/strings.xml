@@ -11,8 +11,7 @@
     <string name="ChatPreviewOnHold">길게 눌러 대화 미리보기</string>
     <string name="ChatPreviewOnHoldInfo">끄면 대화 사진을 길게 눌러 읽음으로 표시합니다</string>
     <string name="NewVersionAvailable">새 버전이 있습니다</string>
-    <string name="NewVersionInfo">버전 %1$s • %2$s</string>
-    <string name="NewVersionDownload">다운로드</string>
+    <string name="NewVersionTapToDownload">탭하여 %1$s 다운로드</string>
     <string name="NewVersionChannel">앱 업데이트</string>
     <string name="ReportBug">버그 신고</string>
     <string name="CrashReportTitle">지난번에 앱이 비정상 종료되었습니다</string>

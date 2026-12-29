@@ -5347,8 +5347,7 @@
     <string name="BotAddToGroupOrChannelInfo">This bot is able to manage a group or channel.</string>
     <string name="Dismiss">Dismiss</string>
     <string name="NewVersionAvailable">New version is available</string>
-    <string name="NewVersionInfo">Version %1$s • %2$s</string>
-    <string name="NewVersionDownload">Download</string>
+    <string name="NewVersionTapToDownload">Tap to download %1$s</string>
     <string name="NewVersionChannel">App updates</string>
     <string name="ReportBug">Report a Bug</string>
     <string name="CrashReportTitle">The app crashed last time</string>

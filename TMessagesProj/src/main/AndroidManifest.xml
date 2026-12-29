@@ -636,8 +636,6 @@
 
         <receiver android:name=".NotificationDismissReceiver" android:exported="false"/>
 
-        <receiver android:name=".AppUpdateChecker" android:exported="false"/>
-
         <receiver android:name=".voip.VoIPActionsReceiver" android:exported="false"/>
 
         <receiver android:name=".ShortcutResultReceiver" android:exported="false"/>

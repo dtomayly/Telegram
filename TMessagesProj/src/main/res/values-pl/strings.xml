@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Podgląd czatu po przytrzymaniu</string>
     <string name="ChatPreviewOnHoldInfo">Gdy wyłączone, przytrzymanie zdjęcia czatu oznacza go jako przeczytany</string>
     <string name="NewVersionAvailable">Dostępna jest nowa wersja</string>
-    <string name="NewVersionInfo">Wersja %1$s • %2$s</string>
-    <string name="NewVersionDownload">Pobierz</string>
+    <string name="NewVersionTapToDownload">Stuknij, aby pobrać %1$s</string>
     <string name="NewVersionChannel">Aktualizacje aplikacji</string>
     <string name="ReportBug">Zgłoś błąd</string>
     <string name="CrashReportTitle">Aplikacja ostatnio uległa awarii</string>

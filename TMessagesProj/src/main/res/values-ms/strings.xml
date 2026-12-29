@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Pratonton Sembang Apabila Ditahan</string>
     <string name="ChatPreviewOnHoldInfo">Jika dimatikan, menahan gambar sembang akan menandainya sebagai dibaca</string>
     <string name="NewVersionAvailable">Versi baharu tersedia</string>
-    <string name="NewVersionInfo">Versi %1$s • %2$s</string>
-    <string name="NewVersionDownload">Muat turun</string>
+    <string name="NewVersionTapToDownload">Ketik untuk memuat turun %1$s</string>
     <string name="NewVersionChannel">Kemas kini aplikasi</string>
     <string name="ReportBug">Laporkan Pepijat</string>
     <string name="CrashReportTitle">Aplikasi ranap kali terakhir</string>

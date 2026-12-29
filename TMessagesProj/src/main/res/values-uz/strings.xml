@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Bosib turganda chatni oldindan ko‘rish</string>
     <string name="ChatPreviewOnHoldInfo">O‘chirilganda chat rasmini bosib turish uni o‘qilgan deb belgilaydi</string>
     <string name="NewVersionAvailable">Yangi versiya mavjud</string>
-    <string name="NewVersionInfo">Versiya %1$s • %2$s</string>
-    <string name="NewVersionDownload">Yuklab olish</string>
+    <string name="NewVersionTapToDownload">%1$s versiyasini yuklab olish uchun bosing</string>
     <string name="NewVersionChannel">Ilova yangilanishlari</string>
     <string name="ReportBug">Xato haqida xabar berish</string>
     <string name="CrashReportTitle">O‘tgan safar ilova ishdan chiqdi</string>

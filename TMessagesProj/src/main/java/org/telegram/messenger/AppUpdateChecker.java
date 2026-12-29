@@ -1,11 +1,9 @@
 package org.telegram.messenger;
 
 import android.app.Activity;
-import android.app.DownloadManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -22,11 +20,10 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * Looks for a newer version among the releases of the app's GitHub repository, and offers it in a notification with two buttons:
- * Download, which gives the APK to Android's download manager (a tap on the finished download installs it), and Dismiss, which
- * silences that version. As a receiver it handles the two buttons.
+ * Looks for a newer version among the releases of the app's GitHub repository, and offers it in a notification:
+ * a tap on it downloads the APK in the browser. If it is ignored or swiped away, the next check offers the version again.
  */
-public class AppUpdateChecker extends BroadcastReceiver {
+public class AppUpdateChecker {
 
     static final String REPOSITORY = "dtomayly/Telegram";
     private static final long CHECK_INTERVAL = 6 * 60 * 60 * 1000L;
@@ -34,9 +31,6 @@ public class AppUpdateChecker extends BroadcastReceiver {
 
     private static final String CHANNEL_ID = "app_updates";
     private static final int NOTIFICATION_ID = 7421;
-
-    private static final String ACTION_DOWNLOAD = "org.telegram.messenger.UPDATE_DOWNLOAD";
-    private static final String ACTION_DISMISS = "org.telegram.messenger.UPDATE_DISMISS";
 
     private static long nextCheckTime;
 
@@ -58,8 +52,8 @@ public class AppUpdateChecker extends BroadcastReceiver {
                 final Context context = ApplicationLoader.applicationContext;
                 final int installed = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
                 if (release == null || release.versionCode <= installed) {
-                    deleteDownloads(context); // what they had is installed
-                } else if (release.versionCode != preferences().getInt("dismissedVersion", 0)) {
+                    deleteDownloads(context);
+                } else {
                     showNotification(context, release);
                 }
             } catch (Exception e) {
@@ -105,66 +99,22 @@ public class AppUpdateChecker extends BroadcastReceiver {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(new NotificationChannel(CHANNEL_ID, LocaleController.getString(R.string.NewVersionChannel), NotificationManager.IMPORTANCE_DEFAULT));
         }
-        final PendingIntent openPage = PendingIntent.getActivity(context, NOTIFICATION_ID,
-            new Intent(Intent.ACTION_VIEW, Uri.parse(release.pageUrl)), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        final PendingIntent download = PendingIntent.getActivity(context, NOTIFICATION_ID,
+            new Intent(Intent.ACTION_VIEW, Uri.parse(release.apkUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         manager.notify(NOTIFICATION_ID, new NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.notification)
+            .setSmallIcon(R.drawable.msg_download)
             .setContentTitle(LocaleController.getString(R.string.NewVersionAvailable))
-            .setContentText(LocaleController.formatString(R.string.NewVersionInfo, release.versionName, AndroidUtilities.formatFileSize(release.apkSize)))
-            .setContentIntent(openPage)
+            .setContentText(LocaleController.formatString(R.string.NewVersionTapToDownload, release.versionName))
+            .setContentIntent(download)
             .setAutoCancel(true)
             .setOnlyAlertOnce(true)
-            .addAction(0, LocaleController.getString(R.string.NewVersionDownload), buttonIntent(context, ACTION_DOWNLOAD, release))
-            .addAction(0, LocaleController.getString(R.string.Dismiss), buttonIntent(context, ACTION_DISMISS, release))
             .build());
     }
 
-    private static PendingIntent buttonIntent(Context context, String action, GithubRelease release) {
-        final Intent intent = new Intent(context, AppUpdateChecker.class)
-            .setAction(action)
-            .putExtra("versionName", release.versionName)
-            .putExtra("versionCode", release.versionCode)
-            .putExtra("apkUrl", release.apkUrl);
-        return PendingIntent.getBroadcast(context, NOTIFICATION_ID, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-    }
-
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        final String action = intent == null ? null : intent.getAction();
-        if (ACTION_DISMISS.equals(action)) {
-            preferences().edit().putInt("dismissedVersion", intent.getIntExtra("versionCode", 0)).apply();
-        } else if (ACTION_DOWNLOAD.equals(action)) {
-            try {
-                download(context, intent.getStringExtra("versionName"), intent.getStringExtra("apkUrl"));
-            } catch (Exception e) {
-                FileLog.e(e);
-                return; // the notification stays: a tap on it opens the release in the browser
-            }
-        } else {
-            return;
-        }
-        ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
-    }
-
-    private static void download(Context context, String versionName, String apkUrl) {
-        deleteDownloads(context);
-        final File file = new File(downloadsDir(context), Uri.parse(apkUrl).getLastPathSegment());
-        final DownloadManager.Request request = new DownloadManager.Request(Uri.parse(apkUrl))
-            .setTitle(LocaleController.getString(R.string.AppName) + " " + versionName)
-            .setMimeType("application/vnd.android.package-archive")
-            .setDestinationUri(Uri.fromFile(file))
-            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-        ((DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(request);
-    }
-
-    private static File downloadsDir(Context context) {
-        final File dir = new File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "app_updates");
-        dir.mkdirs();
-        return dir;
-    }
-
+    /** Earlier versions of the app kept the APKs they downloaded here. */
     private static void deleteDownloads(Context context) {
-        final File[] files = downloadsDir(context).listFiles();
+        final File[] files = new File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "app_updates").listFiles();
         if (files != null) {
             for (File file : files) {
                 file.delete();

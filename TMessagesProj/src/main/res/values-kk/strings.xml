@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Басып тұрғанда чатты алдын ала қарау</string>
     <string name="ChatPreviewOnHoldInfo">Өшірулі болса, чат суретін басып тұру оны оқылған деп белгілейді</string>
     <string name="NewVersionAvailable">Жаңа нұсқа қолжетімді</string>
-    <string name="NewVersionInfo">Нұсқа %1$s • %2$s</string>
-    <string name="NewVersionDownload">Жүктеп алу</string>
+    <string name="NewVersionTapToDownload">%1$s нұсқасын жүктеп алу үшін түртіңіз</string>
     <string name="NewVersionChannel">Қолданба жаңартулары</string>
     <string name="ReportBug">Қате туралы хабарлау</string>
     <string name="CrashReportTitle">Өткен жолы қолданба апатты түрде жабылды</string>

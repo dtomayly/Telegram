@@ -14,25 +14,20 @@ public class GithubRelease {
 
     public final String versionName;
     public final int versionCode;
-    public final String pageUrl;
     public final String apkUrl;
-    public final long apkSize;
 
-    private GithubRelease(String versionName, int versionCode, String pageUrl, String apkUrl, long apkSize) {
+    private GithubRelease(String versionName, int versionCode, String apkUrl) {
         this.versionName = versionName;
         this.versionCode = versionCode;
-        this.pageUrl = pageUrl;
         this.apkUrl = apkUrl;
-        this.apkSize = apkSize;
     }
 
-    /** @return null if the release has another tag, no APK, or links that lead out of the repository */
+    /** @return null if the release has another tag, no APK, or its link leads out of the repository */
     public static GithubRelease parse(String json, String repository) throws JSONException {
         final JSONObject release = new JSONObject(json);
         final Matcher tag = TAG.matcher(release.getString("tag_name"));
-        final String pageUrl = release.getString("html_url");
         final String releasesUrl = "https://github.com/" + repository + "/releases/";
-        if (!tag.matches() || !pageUrl.startsWith(releasesUrl)) {
+        if (!tag.matches()) {
             return null;
         }
         final JSONArray assets = release.getJSONArray("assets");
@@ -40,7 +35,7 @@ public class GithubRelease {
             final JSONObject asset = assets.getJSONObject(a);
             final String url = asset.getString("browser_download_url");
             if (url.startsWith(releasesUrl) && url.endsWith(".apk") && "uploaded".equals(asset.getString("state"))) {
-                return new GithubRelease(tag.group(1), Integer.parseInt(tag.group(2)), pageUrl, url, asset.getLong("size"));
+                return new GithubRelease(tag.group(1), Integer.parseInt(tag.group(2)), url);
             }
         }
         return null;

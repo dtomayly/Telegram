@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">پیش‌نمایش گفتگو با نگه داشتن</string>
     <string name="ChatPreviewOnHoldInfo">در صورت خاموش بودن، نگه داشتن عکس گفتگو آن را خوانده‌شده می‌کند</string>
     <string name="NewVersionAvailable">نسخهٔ جدید در دسترس است</string>
-    <string name="NewVersionInfo">نسخهٔ %1$s • %2$s</string>
-    <string name="NewVersionDownload">دانلود</string>
+    <string name="NewVersionTapToDownload">برای دانلود %1$s ضربه بزنید</string>
     <string name="NewVersionChannel">به‌روزرسانی‌های برنامه</string>
     <string name="ReportBug">گزارش اشکال</string>
     <string name="CrashReportTitle">برنامه دفعهٔ قبل از کار افتاد</string>

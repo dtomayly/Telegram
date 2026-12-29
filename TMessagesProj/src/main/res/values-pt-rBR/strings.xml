@@ -11,8 +11,7 @@
     <string name="ChatPreviewOnHold">Prévia do chat ao segurar</string>
     <string name="ChatPreviewOnHoldInfo">Quando desativada, segurar a foto de um chat o marca como lido</string>
     <string name="NewVersionAvailable">Nova versão disponível</string>
-    <string name="NewVersionInfo">Versão %1$s • %2$s</string>
-    <string name="NewVersionDownload">Baixar</string>
+    <string name="NewVersionTapToDownload">Toque para baixar %1$s</string>
     <string name="NewVersionChannel">Atualizações do app</string>
     <string name="ReportBug">Relatar um erro</string>
     <string name="CrashReportTitle">O app travou na última vez</string>

@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Pratinjau Obrolan Saat Ditahan</string>
     <string name="ChatPreviewOnHoldInfo">Jika nonaktif, menahan foto obrolan akan menandainya telah dibaca</string>
     <string name="NewVersionAvailable">Versi baru tersedia</string>
-    <string name="NewVersionInfo">Versi %1$s • %2$s</string>
-    <string name="NewVersionDownload">Unduh</string>
+    <string name="NewVersionTapToDownload">Ketuk untuk mengunduh %1$s</string>
     <string name="NewVersionChannel">Pembaruan aplikasi</string>
     <string name="ReportBug">Laporkan Bug</string>
     <string name="CrashReportTitle">Aplikasi mogok terakhir kali</string>

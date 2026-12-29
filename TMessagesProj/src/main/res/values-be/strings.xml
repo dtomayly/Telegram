@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Перадпрагляд чата пры ўтрыманні</string>
     <string name="ChatPreviewOnHoldInfo">Калі выключана, утрыманне фота чата пазначае яго як прачытаны</string>
     <string name="NewVersionAvailable">Даступна новая версія</string>
-    <string name="NewVersionInfo">Версія %1$s • %2$s</string>
-    <string name="NewVersionDownload">Спампаваць</string>
+    <string name="NewVersionTapToDownload">Націсніце, каб спампаваць %1$s</string>
     <string name="NewVersionChannel">Абнаўленні праграмы</string>
     <string name="ReportBug">Паведаміць пра памылку</string>
     <string name="CrashReportTitle">Мінулы раз праграма аварыйна закрылася</string>

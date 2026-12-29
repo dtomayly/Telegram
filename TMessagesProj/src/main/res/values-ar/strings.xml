@@ -11,8 +11,7 @@
     <string name="ChatPreviewOnHold">معاينة المحادثة عند الضغط المطوّل</string>
     <string name="ChatPreviewOnHoldInfo">عند الإيقاف، يؤدي الضغط المطوّل على صورة المحادثة إلى تعليمها كمقروءة</string>
     <string name="NewVersionAvailable">يتوفر إصدار جديد</string>
-    <string name="NewVersionInfo">الإصدار %1$s • %2$s</string>
-    <string name="NewVersionDownload">تنزيل</string>
+    <string name="NewVersionTapToDownload">اضغط لتنزيل %1$s</string>
     <string name="NewVersionChannel">تحديثات التطبيق</string>
     <string name="ReportBug">الإبلاغ عن خطأ</string>
     <string name="CrashReportTitle">تعطّل التطبيق في المرة السابقة</string>

@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Náhled chatu při podržení</string>
     <string name="ChatPreviewOnHoldInfo">Když je vypnuto, podržení fotky chatu ho označí jako přečtený</string>
     <string name="NewVersionAvailable">Je k dispozici nová verze</string>
-    <string name="NewVersionInfo">Verze %1$s • %2$s</string>
-    <string name="NewVersionDownload">Stáhnout</string>
+    <string name="NewVersionTapToDownload">Klepnutím stáhnete %1$s</string>
     <string name="NewVersionChannel">Aktualizace aplikace</string>
     <string name="ReportBug">Nahlásit chybu</string>
     <string name="CrashReportTitle">Aplikace minule spadla</string>

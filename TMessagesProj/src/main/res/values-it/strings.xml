@@ -11,8 +11,7 @@
     <string name="ChatPreviewOnHold">Anteprima chat tenendo premuto</string>
     <string name="ChatPreviewOnHoldInfo">Se disattivata, tenere premuta la foto di una chat la segna come letta</string>
     <string name="NewVersionAvailable">Nuova versione disponibile</string>
-    <string name="NewVersionInfo">Versione %1$s • %2$s</string>
-    <string name="NewVersionDownload">Scarica</string>
+    <string name="NewVersionTapToDownload">Tocca per scaricare %1$s</string>
     <string name="NewVersionChannel">Aggiornamenti dell\'app</string>
     <string name="ReportBug">Segnala un bug</string>
     <string name="CrashReportTitle">L\'app si è bloccata l\'ultima volta</string>

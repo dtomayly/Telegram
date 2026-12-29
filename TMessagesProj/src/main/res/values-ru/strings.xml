@@ -11,8 +11,7 @@
     <string name="ChatPreviewOnHold">Предпросмотр чата при удержании</string>
     <string name="ChatPreviewOnHoldInfo">Если выключено, удержание фото чата отмечает его как прочитанный</string>
     <string name="NewVersionAvailable">Доступна новая версия</string>
-    <string name="NewVersionInfo">Версия %1$s • %2$s</string>
-    <string name="NewVersionDownload">Скачать</string>
+    <string name="NewVersionTapToDownload">Нажмите, чтобы скачать %1$s</string>
     <string name="NewVersionChannel">Обновления приложения</string>
     <string name="ReportBug">Сообщить об ошибке</string>
     <string name="CrashReportTitle">В прошлый раз приложение аварийно закрылось</string>

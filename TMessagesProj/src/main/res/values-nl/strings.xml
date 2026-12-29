@@ -11,8 +11,7 @@
     <string name="ChatPreviewOnHold">Chatvoorbeeld bij vasthouden</string>
     <string name="ChatPreviewOnHoldInfo">Indien uit, markeert het vasthouden van een chatfoto de chat als gelezen</string>
     <string name="NewVersionAvailable">Nieuwe versie beschikbaar</string>
-    <string name="NewVersionInfo">Versie %1$s • %2$s</string>
-    <string name="NewVersionDownload">Downloaden</string>
+    <string name="NewVersionTapToDownload">Tik om %1$s te downloaden</string>
     <string name="NewVersionChannel">App-updates</string>
     <string name="ReportBug">Bug melden</string>
     <string name="CrashReportTitle">De app is de vorige keer gecrasht</string>

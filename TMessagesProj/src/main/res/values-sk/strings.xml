@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Náhľad četu pri podržaní</string>
     <string name="ChatPreviewOnHoldInfo">Keď je vypnuté, podržanie fotky četu ho označí ako prečítaný</string>
     <string name="NewVersionAvailable">K dispozícii je nová verzia</string>
-    <string name="NewVersionInfo">Verzia %1$s • %2$s</string>
-    <string name="NewVersionDownload">Stiahnuť</string>
+    <string name="NewVersionTapToDownload">Ťuknutím stiahnete %1$s</string>
     <string name="NewVersionChannel">Aktualizácie aplikácie</string>
     <string name="ReportBug">Nahlásiť chybu</string>
     <string name="CrashReportTitle">Aplikácia minule spadla</string>

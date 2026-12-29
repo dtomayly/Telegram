@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Aperçu de l\'échange par appui long</string>
     <string name="ChatPreviewOnHoldInfo">Si désactivé, un appui long sur la photo d\'un échange le marque comme lu</string>
     <string name="NewVersionAvailable">Nouvelle version disponible</string>
-    <string name="NewVersionInfo">Version %1$s • %2$s</string>
-    <string name="NewVersionDownload">Télécharger</string>
+    <string name="NewVersionTapToDownload">Appuyez pour télécharger %1$s</string>
     <string name="NewVersionChannel">Mises à jour de l\'application</string>
     <string name="ReportBug">Signaler un bug</string>
     <string name="CrashReportTitle">L\'application a planté la dernière fois</string>

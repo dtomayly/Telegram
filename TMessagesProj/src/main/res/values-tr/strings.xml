@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Basılı Tutunca Sohbet Ön İzlemesi</string>
     <string name="ChatPreviewOnHoldInfo">Kapalıyken sohbet fotoğrafını basılı tutmak sohbeti okundu olarak işaretler</string>
     <string name="NewVersionAvailable">Yeni sürüm mevcut</string>
-    <string name="NewVersionInfo">Sürüm %1$s • %2$s</string>
-    <string name="NewVersionDownload">İndir</string>
+    <string name="NewVersionTapToDownload">%1$s sürümünü indirmek için dokunun</string>
     <string name="NewVersionChannel">Uygulama güncellemeleri</string>
     <string name="ReportBug">Hata Bildir</string>
     <string name="CrashReportTitle">Uygulama son kullanımda çöktü</string>

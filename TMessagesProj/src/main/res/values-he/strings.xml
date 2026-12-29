@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">תצוגה מקדימה של צ\'אט בלחיצה ארוכה</string>
     <string name="ChatPreviewOnHoldInfo">כשהאפשרות כבויה, לחיצה ארוכה על תמונת הצ\'אט מסמנת אותו כנקרא</string>
     <string name="NewVersionAvailable">גרסה חדשה זמינה</string>
-    <string name="NewVersionInfo">גרסה %1$s • %2$s</string>
-    <string name="NewVersionDownload">הורדה</string>
+    <string name="NewVersionTapToDownload">יש להקיש כדי להוריד את %1$s</string>
     <string name="NewVersionChannel">עדכוני אפליקציה</string>
     <string name="ReportBug">דיווח על באג</string>
     <string name="CrashReportTitle">האפליקציה קרסה בפעם הקודמת</string>

@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Forhåndsvisning av chat ved langt trykk</string>
     <string name="ChatPreviewOnHoldInfo">Når av markeres chatten som lest når du holder på bildet</string>
     <string name="NewVersionAvailable">Ny versjon er tilgjengelig</string>
-    <string name="NewVersionInfo">Versjon %1$s • %2$s</string>
-    <string name="NewVersionDownload">Last ned</string>
+    <string name="NewVersionTapToDownload">Trykk for å laste ned %1$s</string>
     <string name="NewVersionChannel">Appoppdateringer</string>
     <string name="ReportBug">Rapporter en feil</string>
     <string name="CrashReportTitle">Appen krasjet forrige gang</string>

@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Преглед ћаскања при држању</string>
     <string name="ChatPreviewOnHoldInfo">Када је искључено, држање слике ћаскања означава га као прочитано</string>
     <string name="NewVersionAvailable">Доступна је нова верзија</string>
-    <string name="NewVersionInfo">Верзија %1$s • %2$s</string>
-    <string name="NewVersionDownload">Преузми</string>
+    <string name="NewVersionTapToDownload">Додирните да преузмете %1$s</string>
     <string name="NewVersionChannel">Ажурирања апликације</string>
     <string name="ReportBug">Пријави грешку</string>
     <string name="CrashReportTitle">Апликација се прошли пут срушила</string>

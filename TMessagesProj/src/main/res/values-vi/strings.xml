@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Xem trước trò chuyện khi nhấn giữ</string>
     <string name="ChatPreviewOnHoldInfo">Khi tắt, nhấn giữ ảnh cuộc trò chuyện sẽ đánh dấu là đã đọc</string>
     <string name="NewVersionAvailable">Đã có phiên bản mới</string>
-    <string name="NewVersionInfo">Phiên bản %1$s • %2$s</string>
-    <string name="NewVersionDownload">Tải xuống</string>
+    <string name="NewVersionTapToDownload">Nhấn để tải xuống %1$s</string>
     <string name="NewVersionChannel">Cập nhật ứng dụng</string>
     <string name="ReportBug">Báo lỗi</string>
     <string name="CrashReportTitle">Ứng dụng đã gặp sự cố ở lần trước</string>

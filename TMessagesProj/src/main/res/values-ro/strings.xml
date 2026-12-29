@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Previzualizarea conversației la apăsare lungă</string>
     <string name="ChatPreviewOnHoldInfo">Când este dezactivată, apăsarea lungă pe poza conversației o marchează ca citită</string>
     <string name="NewVersionAvailable">Este disponibilă o versiune nouă</string>
-    <string name="NewVersionInfo">Versiunea %1$s • %2$s</string>
-    <string name="NewVersionDownload">Descarcă</string>
+    <string name="NewVersionTapToDownload">Atinge pentru a descărca %1$s</string>
     <string name="NewVersionChannel">Actualizări ale aplicației</string>
     <string name="ReportBug">Raportează o eroare</string>
     <string name="CrashReportTitle">Aplicația s-a închis neașteptat data trecută</string>

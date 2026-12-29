@@ -11,8 +11,7 @@
     <string name="ChatPreviewOnHold">Vista previa del chat al mantener pulsado</string>
     <string name="ChatPreviewOnHoldInfo">Si está desactivada, mantener pulsada la foto de un chat lo marca como leído</string>
     <string name="NewVersionAvailable">Nueva versión disponible</string>
-    <string name="NewVersionInfo">Versión %1$s • %2$s</string>
-    <string name="NewVersionDownload">Descargar</string>
+    <string name="NewVersionTapToDownload">Toca para descargar %1$s</string>
     <string name="NewVersionChannel">Actualizaciones de la app</string>
     <string name="ReportBug">Informar de un error</string>
     <string name="CrashReportTitle">La app se cerró por un error la última vez</string>

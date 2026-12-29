@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Previsualització del xat en mantenir premut</string>
     <string name="ChatPreviewOnHoldInfo">Si està desactivada, mantenir premuda la foto d\'un xat el marca com a llegit</string>
     <string name="NewVersionAvailable">Hi ha una versió nova</string>
-    <string name="NewVersionInfo">Versió %1$s • %2$s</string>
-    <string name="NewVersionDownload">Baixa</string>
+    <string name="NewVersionTapToDownload">Toca per baixar %1$s</string>
     <string name="NewVersionChannel">Actualitzacions de l\'aplicació</string>
     <string name="ReportBug">Informa d\'un error</string>
     <string name="CrashReportTitle">L\'aplicació es va tancar per un error l\'última vegada</string>

@@ -11,8 +11,7 @@
     <string name="ChatPreviewOnHold">Chat-Vorschau beim Halten</string>
     <string name="ChatPreviewOnHoldInfo">Wenn aus, markiert das Halten des Chatbilds den Chat als gelesen</string>
     <string name="NewVersionAvailable">Neue Version verfügbar</string>
-    <string name="NewVersionInfo">Version %1$s • %2$s</string>
-    <string name="NewVersionDownload">Herunterladen</string>
+    <string name="NewVersionTapToDownload">Tippen, um %1$s herunterzuladen</string>
     <string name="NewVersionChannel">App-Updates</string>
     <string name="ReportBug">Fehler melden</string>
     <string name="CrashReportTitle">Die App ist beim letzten Mal abgestürzt</string>

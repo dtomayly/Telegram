@@ -9,8 +9,7 @@
     <string name="ChatPreviewOnHold">Keskustelun esikatselu painettaessa pitkään</string>
     <string name="ChatPreviewOnHoldInfo">Kun pois päältä, keskustelun kuvan pitkä painallus merkitsee sen luetuksi</string>
     <string name="NewVersionAvailable">Uusi versio saatavilla</string>
-    <string name="NewVersionInfo">Versio %1$s • %2$s</string>
-    <string name="NewVersionDownload">Lataa</string>
+    <string name="NewVersionTapToDownload">Lataa %1$s napauttamalla</string>
     <string name="NewVersionChannel">Sovelluspäivitykset</string>
     <string name="ReportBug">Ilmoita virheestä</string>
     <string name="CrashReportTitle">Sovellus kaatui viime kerralla</string>

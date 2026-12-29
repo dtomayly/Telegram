@@ -22,7 +22,7 @@ The account icon appears when more than one account is logged in. Tap it to open
 - No sponsored messages and no promoted chats.
 - Animated profile pictures are shown for everyone, not only for Premium users.
 
-**Updates.** When opened, the app looks for a newer [release](https://github.com/dtomayly/Telegram/releases) here, at most every 6 hours, and offers it in a notification.
+**Updates.** When opened, the app looks for a newer [release](https://github.com/dtomayly/Telegram/releases) here, at most every 6 hours, and offers it in a notification. A tap on the notification downloads the APK in the browser.
 
 **Bug reports.** Settings → Report a Bug opens a new [issue](https://github.com/dtomayly/Telegram/issues) here in the browser, filled in with the app version, phone model and Android version. After a crash, the next start offers a report with the place in the code where it failed. Nothing is sent by the app itself, and the reports have no chats or account data.
 
